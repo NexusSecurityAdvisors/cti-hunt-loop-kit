@@ -12,7 +12,7 @@ Citations use APA 7 style. Sources are kept to roughly the last 4 years: CI and 
   `[isik-2025]` · used by: [HL-0014](../playbooks/HL-0014-T1071.004-dns-c2-beaconing.md)
 - <a id="mahboubi-2024"></a>Mahboubi, A., Luong, K., Aboutorab, H., Bui, H. T., Jarrad, G., Bahutair, M., Camtepe, S., Pogrebna, G., Ahmed, E., Barry, B., & Gately, H. (2024). *Evolving techniques in cyber threat hunting: A systematic review*. Journal of Network and Computer Applications, 232, 104004. <https://researchr.org/publication/MahboubiLABJBCPABG24>  
   `[mahboubi-2024]` · used by: kit-wide
-- <a id="milani-2024"></a>Milani, A. M. P., Starr, A., Hill, S., Curtis, C., Anderson, N., Moreno-Lumbreras, D., & Storey, M.-A. (2024). *Fuzzy to clear: Elucidating the threat hunter cognitive process and cognitive support needs*. arXiv preprint arXiv:2408.04348. <https://arxiv.org/abs/2408.04348>  
+- <a id="milani-2024"></a>Milani, A. M. P., Starr, A., Hill, S., Curtis, C., Anderson, N., Moreno-Lumbreras, D., & Storey, M.-A. (2024). *Fuzzy to clear: Elucidating the threat hunter cognitive process and cognitive support needs*. arXiv preprint arXiv:2408.04348 (journal version: Computers & Security, 159, 104651, 2025). <https://arxiv.org/abs/2408.04348>  
   `[milani-2024]` · used by: kit-wide
 - <a id="wang-2022"></a>Wang, Z. (2022). *A systematic literature review on cyber threat hunting*. arXiv preprint arXiv:2212.05310. <https://arxiv.org/abs/2212.05310>  
   `[wang-2022]` · used by: kit-wide

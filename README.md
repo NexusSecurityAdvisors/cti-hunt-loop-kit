@@ -59,10 +59,10 @@ flowchart LR
 The loop applies what recent research says separates effective hunt programs from ad-hoc querying. Full bibliography, kept to sources from roughly the last four years and checked automatically: [`docs/REFERENCES.md`](docs/REFERENCES.md).
 
 - **Hypothesis-driven, repeatable hunts.** Systematic reviews map the field from manual, hypothesis-driven hunting to data-driven and ML-assisted methods, and both stress documented, repeatable processes ([Wang, 2022](docs/REFERENCES.md#wang-2022); [Mahboubi et al., 2024](docs/REFERENCES.md#mahboubi-2024)). The hypothesis card and playbook structure follow the prepare / execute / act phases of the [PEAK framework](docs/REFERENCES.md#peak-2023).
-- **Practitioner reality.** Interviews with 22 experienced hunters found their everyday challenges are as much about people and organizational culture as about technology ([Badva et al., USENIX Security 2024](docs/REFERENCES.md#badva-2024)); hunters move from a "fuzzy" lead to a clear hypothesis and need structured support to do it ([Milani et al., 2024](docs/REFERENCES.md#milani-2024)). The templates, triage questions and *Inconclusive (data gap)* outcome exist for these reasons.
+- **Practitioner reality.** Interviews with 22 experienced hunters describe everyday challenges that range from technical problems to people and organizational culture issues ([Badva et al., USENIX Security 2024](docs/REFERENCES.md#badva-2024)); hunters move from a "fuzzy" lead to a clear hypothesis and need structured support to do it ([Milani et al., 2024](docs/REFERENCES.md#milani-2024)). The templates, triage questions and *Inconclusive (data gap)* outcome exist for these reasons.
 - **Measure outcomes, not activity.** In the 2026 SANS survey, data quality overtook skilled staff as hunters' top barrier for the first time, 50% vs. 45% ([SANS, 2026](docs/REFERENCES.md#sans-2026)), which is why the metrics track data gaps found and closed.
 - **Feed incident response.** Hunt findings map to the *Detect* and *Respond* functions of the NIST CSF 2.0 incident-response profile ([NIST SP 800-61r3, 2025](docs/REFERENCES.md#nist-800-61r3)).
-- **Current adversary tradecraft.** Each playbook cites recent CISA joint advisories and vendor research for the behaviour it hunts (for example [Scattered Spider, rev. 2025](docs/REFERENCES.md#cisa-aa23-320a) for MFA fatigue and MEGA exfiltration, and [living-off-the-land guidance, 2024](docs/REFERENCES.md#cisa-lotl-2024) for LOLBin and PowerShell hunts).
+- **Current adversary tradecraft.** Each playbook cites recent CISA joint advisories and vendor research for the behaviour it hunts (for example [Scattered Spider, rev. 2025](docs/REFERENCES.md#cisa-aa23-320a) for MFA fatigue and Snowflake data theft, and [living-off-the-land guidance, 2024](docs/REFERENCES.md#cisa-lotl-2024) for LOLBin and PowerShell hunts).
 
 ## Repository layout
 
@@ -115,7 +115,7 @@ Together, the playbooks follow a typical human-operated ransomware intrusion, fr
 | [HL-0013](playbooks/HL-0013-T1053.003-T1543.002-linux-cron-systemd-persistence.md) | Linux cron and systemd persistence | T1053.003, T1543.002 | Intermediate | [Sigma](queries/sigma/hl-0013_linux_cron_systemd_persistence.yml) · [KQL](queries/kql/hl-0013_linux_cron_systemd_persistence.kql) · [SPL](queries/spl/hl-0013_linux_cron_systemd_persistence.spl) |
 | [HL-0014](playbooks/HL-0014-T1071.004-dns-c2-beaconing.md) | DNS C2 beaconing and tunneling | T1071.004, T1572 | Advanced | [Sigma](queries/sigma/hl-0014_dns_c2_beaconing.yml) · [KQL](queries/kql/hl-0014_dns_c2_beaconing.kql) · [SPL](queries/spl/hl-0014_dns_c2_beaconing.spl) |
 
-ATT&CK tactic names follow ATT&CK v19 and later, where *Defense Evasion* is split into **Stealth** and **Defense Impairment**. The Navigator layer targets the current release (see [`navigator/COVERAGE.md`](navigator/COVERAGE.md)).
+ATT&CK v20 is current (October 2026). Tactic names follow v19 and later, where *Defense Evasion* is split into **Stealth** and **Defense Impairment**. The Navigator layer targets the current release (see [`navigator/COVERAGE.md`](navigator/COVERAGE.md)).
 
 ## Quick start
 
