@@ -1,0 +1,61 @@
+# Data-quality rules for hunt-tracker rows, expressed in Sigma.
+# Sigma matches single events. It cannot count or compute shares, so the program KPIs stay in
+# metrics/kql/kpi-filters.kql, the Splunk dashboard and metrics/build_board_brief.py.
+# These rules flag rows that break the Hunt Loop methodology. Run them against the tracker
+# ingested as JSON or CSV events (logsource product: cti-hunt-loop-kit, service: hunt-tracker).
+title: Hunt refuted despite recorded data gaps
+id: 6f1c2b7a-3d4e-4f10-9a51-0e7a1c1a0001
+status: experimental
+description: Refuted requires full telemetry coverage. A row that records open data gaps should be inconclusive.
+author: Nexus Security Advisors
+date: 2026/12/09
+logsource:
+    product: cti-hunt-loop-kit
+    service: hunt-tracker
+detection:
+    selection:
+        outcome: refuted
+    gaps:
+        data_gaps_found|gt: 0
+    condition: selection and gaps
+falsepositives:
+    - None expected. A refuted outcome with gaps means the methodology was not applied.
+level: medium
+---
+title: Inconclusive hunt records no data gap
+id: 6f1c2b7a-3d4e-4f10-9a51-0e7a1c1a0002
+status: experimental
+description: Inconclusive is used for data gaps. An inconclusive row with zero gaps found hides why the hunt could not conclude.
+author: Nexus Security Advisors
+date: 2026/12/09
+logsource:
+    product: cti-hunt-loop-kit
+    service: hunt-tracker
+detection:
+    selection:
+        outcome: inconclusive
+    nogap:
+        data_gaps_found: 0
+    condition: selection and nogap
+falsepositives:
+    - A hunt that stopped early for a non-telemetry reason. Add a note explaining it.
+level: low
+---
+title: Detection marked created without a reference
+id: 6f1c2b7a-3d4e-4f10-9a51-0e7a1c1a0003
+status: experimental
+description: A hunt that created a production detection must cite the rule it produced, so the KPI and the rule can be traced.
+author: Nexus Security Advisors
+date: 2026/12/09
+logsource:
+    product: cti-hunt-loop-kit
+    service: hunt-tracker
+detection:
+    selection:
+        detection_created: 'yes'
+    noref:
+        detection_ref: ''
+    condition: selection and noref
+falsepositives:
+    - None expected.
+level: medium

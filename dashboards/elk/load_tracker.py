@@ -2,7 +2,19 @@
 """Load metrics/hunt-tracker.csv into Elasticsearch (stdlib only).
 
     python dashboards/elk/load_tracker.py --url https://es.example:9200 --user USER --dry-run
-    ES_PASSWORD=... python dashboards/elk/load_tracker.py --url https://es.example:9200 --user USER
+    ES_PASSWORD=... python dashboards/elk/load_tracker.py --target self-managed --url https://es.example:9200 --user USER
+
+Targets (set --target to match your deployment; each has different auth and template rules):
+  self-managed  Any Elasticsearch you run. API key or basic auth. Shard and replica settings apply.
+  ech           Elastic Cloud Hosted deployment. Use an Elasticsearch API key, not an Elastic Cloud
+                API key (Cloud keys do not grant Elasticsearch access on hosted deployments).
+                Shard and replica settings apply.
+  serverless    Elastic Cloud Serverless security or search project. Use a project API key.
+                Basic auth is not supported. Shard and replica settings are removed because Elastic
+                manages sharding; custom routing is not available either.
+
+The same index template and bulk action work on all three. Only the endpoint, the auth and the
+settings differ. Find the endpoint in the Elastic Cloud console (Connection details).
 
 Reads the API key or password from the environment, never from the command line.
 Creates the index template, then bulk-indexes every row into hunt-tracker-YYYY.MM.
@@ -28,6 +40,7 @@ INT_FIELDS = ("malicious_clusters", "benign_clusters", "hosts_affected",
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--csv", default=str(DEFAULT_CSV))
+ap.add_argument("--target", choices=["self-managed", "ech", "serverless"], default="self-managed")
 ap.add_argument("--url", default=os.environ.get("ES_URL", "https://localhost:9200"))
 ap.add_argument("--user", default=os.environ.get("ES_USER", "elastic"))
 ap.add_argument("--insecure", action="store_true", help="skip TLS verification (lab only)")
@@ -63,17 +76,18 @@ for r in rows:
 body = "\n".join(lines) + "\n"
 
 if args.dry_run:
+    sys.stdout.write(f"# target: {args.target}, endpoint: {args.url}\n")
     sys.stdout.write(body)
     sys.exit(0)
 
 headers = {"Content-Type": "application/json"}
 if os.environ.get("ES_API_KEY"):
     headers["Authorization"] = "ApiKey " + os.environ["ES_API_KEY"]
-elif os.environ.get("ES_PASSWORD"):
+elif os.environ.get("ES_PASSWORD") and args.target != "serverless":
     token = base64.b64encode(f"{args.user}:{os.environ['ES_PASSWORD']}".encode()).decode()
     headers["Authorization"] = "Basic " + token
 else:
-    sys.exit("Set ES_API_KEY or ES_PASSWORD in the environment.")
+    sys.exit("Set ES_API_KEY (any target) or ES_PASSWORD (self-managed and ech only).")
 
 ctx = ssl._create_unverified_context() if args.insecure else ssl.create_default_context()
 
@@ -85,7 +99,10 @@ def send(path, data, method="PUT", content_type="application/json"):
         return json.loads(resp.read() or b"{}")
 
 
-send("/_index_template/hunt-tracker", TEMPLATE.read_text(encoding="utf-8"))
+template = json.loads(TEMPLATE.read_text(encoding="utf-8"))
+if args.target == "serverless":
+    template["template"].pop("settings", None)  # Elastic manages shards and replicas
+send("/_index_template/hunt-tracker", json.dumps(template))
 result = send("/_bulk", body, method="POST", content_type="application/x-ndjson")
 errors = [i for i in result.get("items", []) if list(i.values())[0].get("error")]
 print(f"indexed {len(rows)} hunts; errors: {len(errors)}")

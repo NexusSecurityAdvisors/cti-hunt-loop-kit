@@ -1,0 +1,30 @@
+// KPI filters for the hunt tracker, KQL syntax (Kibana Discover, saved searches, Lens filters).
+// KQL filters rows; the counts, shares and medians are computed in Lens (or ES|QL) on top of these.
+// Index: hunt-tracker-* (see dashboards/elk/hunt-tracker-index-template.json).
+
+// KPI 1: Hunts completed
+*
+
+// KPI 2: Confirmed outcomes (numerator for confirmed share)
+outcome : "confirmed"
+
+// KPI 3: Inconclusive outcomes (visibility debt, numerator for inconclusive share)
+outcome : "inconclusive"
+
+// KPI 4: Hunts that created a production detection
+detection_created : "yes"
+
+// KPI 5: Hunts with data gaps still open (found but not closed)
+data_gaps_found > 0 and data_gaps_closed < data_gaps_found
+
+// KPI 6: Inconclusive hunts that name no data gap (methodology violation)
+outcome : "inconclusive" and data_gaps_found < 1
+
+// KPI 7: Refuted hunts with incomplete coverage (methodology violation; should be inconclusive)
+outcome : "refuted" and data_gaps_found > 0
+
+// KPI 8: Intel-to-first-hunt slice for one PIR (replace PIR-01)
+pir_id : "PIR-01" and hunt_started_utc >= "2026-01-01T00:00:00Z"
+
+// KPI 9: Analyst hours on inconclusive hunts (cost of visibility debt)
+outcome : "inconclusive"
