@@ -20,6 +20,15 @@ https://github.com/user-attachments/assets/1cf4a2cb-78ad-4b53-9258-703f8cec299e
 
 > Developed as companion material for a proposed FIRST CTI 2027 workshop and the book *Advanced Cyber Threat Intelligence and Hunting* (Dan Sorensen & Gianluca Tiepolo).
 
+**Who it's for:** threat hunters, CTI analysts, detection engineers, and the program leads who fund them.
+
+**Start here (about five minutes):**
+1. Read the [hunt hypothesis card](templates/hypothesis-card.md) and one worked playbook, [HL-0001 encoded PowerShell](playbooks/HL-0001-T1059.001-encoded-powershell.md).
+2. Run the Sigma rules against the synthetic lab in [`data/`](data/README.md) (commands under *Practice lab and workshop* below).
+3. Fill in a PIR with the [PIR worksheet](templates/pir-worksheet.md) and record the result in the [hunt report](templates/hunt-report.md).
+
+A full index of playbooks, queries, templates and workshops is in [`docs/INDEX.md`](docs/INDEX.md).
+
 ---
 
 ## Why a "loop"?
@@ -268,5 +277,5 @@ Code and content are released under the [Apache License 2.0](LICENSE).
 
 ## Author
 
-**Dan Sorensen** — Nexus Security Advisors · OWASP AI Exchange core team · Forbes Technology Council contributor
+**Dan Sorensen** — Nexus Security Advisors · OWASP AI Exchange contributor and working-team member · Forbes Technology Council member
 Co-author, *Advanced Cyber Threat Intelligence and Hunting* (with Gianluca Tiepolo)

@@ -4,6 +4,10 @@ All notable changes to the CTI Hunt Loop Kit. Dates are UTC.
 
 ## Unreleased
 
+### Documentation
+- README: added an audience line and a five-minute start path; corrected the author's public title to OWASP AI Exchange contributor and working-team member.
+- Added `docs/INDEX.md`, a map of playbooks, templates, queries, references and workshop material with checked relative links.
+
 ### Kit content
 - Folded the *PIR to Proof* kit (previously a nested `cti-hunt-loop-kit/` copy) into the main layout, so there is one kit to maintain and check:
   - `workshop/pir-to-proof/`: half-day, spreadsheet-only lab (Halvard Aerostructures scenario, six exercises, deterministic lab data generator, fictional intel report).
