@@ -1,0 +1,9 @@
+kpi,value,target,why_it_matters
+Hunts completed,4,,Program output
+Hunts per PIR,PIR-01: 2; PIR-02: 1; PIR-03: 1,,Intel-driven?
+Confirmed share,100%,,Detection yield
+Inconclusive share (data gaps),0%,,Visibility debt; report as risk
+Median intel-to-first-hunt (h),1.9,,Speed of response to intel
+Detections created,3 (75% of hunts),,Automation dividend
+Data gaps found / closed,1 / 0,,Telemetry improving?
+Analyst hours,1.8 total; 0.5 per hunt,,Cost of the program

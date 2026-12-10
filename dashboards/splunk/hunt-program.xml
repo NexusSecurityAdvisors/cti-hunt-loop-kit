@@ -1,0 +1,39 @@
+<dashboard version="1.1" theme="light">
+  <label>Threat Hunt Program</label>
+  <description>Outcome-based KPIs from the hunt tracker. Upload metrics/hunt-tracker.csv as lookup "hunt_tracker". Refresh by re-uploading the CSV.</description>
+  <row>
+    <panel><single><title>Hunts completed</title>
+      <search><query>| inputlookup hunt_tracker | stats count</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="drilldown">none</option></single></panel>
+    <panel><single><title>Confirmed share</title>
+      <search><query>| inputlookup hunt_tracker | eval c=if(lower(outcome)="confirmed",1,0) | stats sum(c) as confirmed count as total | eval share=round(100*confirmed/total,0) . "%" | fields share</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="drilldown">none</option></single></panel>
+    <panel><single><title>Inconclusive share (visibility debt)</title>
+      <search><query>| inputlookup hunt_tracker | eval i=if(lower(outcome)="inconclusive",1,0) | stats sum(i) as inc count as total | eval share=round(100*inc/total,0) . "%" | fields share</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="drilldown">none</option></single></panel>
+    <panel><single><title>Detections created</title>
+      <search><query>| inputlookup hunt_tracker | where lower(detection_created)="yes" | stats count</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="drilldown">none</option></single></panel>
+  </row>
+  <row>
+    <panel><chart><title>Outcome mix by PIR</title>
+      <search><query>| inputlookup hunt_tracker | chart count over pir_id by outcome</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="charting.chart">column</option><option name="charting.chart.stackMode">stacked</option></chart></panel>
+    <panel><chart><title>Data-source gaps found vs. closed, by intel source</title>
+      <search><query>| inputlookup hunt_tracker | eval found=tonumber(data_gaps_found), closed=tonumber(data_gaps_closed) | stats sum(found) as found sum(closed) as closed by intel_source</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="charting.chart">column</option></chart></panel>
+  </row>
+  <row>
+    <panel><chart><title>Median hours from intel receipt to first hunt, by PIR</title>
+      <search><query>| inputlookup hunt_tracker | eval intel=strptime(intel_received_utc,"%Y-%m-%dT%H:%MZ"), start=strptime(hunt_started_utc,"%Y-%m-%dT%H:%MZ") | eval lead_h=(start-intel)/3600 | stats median(lead_h) as median_hours by pir_id</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="charting.chart">bar</option></chart></panel>
+    <panel><chart><title>ATT&amp;CK techniques hunted</title>
+      <search><query>| inputlookup hunt_tracker | eval technique=split(attack_techniques,";") | mvexpand technique | stats count by technique | sort - count</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="charting.chart">bar</option></chart></panel>
+  </row>
+  <row>
+    <panel><table><title>Open hunts with inconclusive outcome (data gaps to close)</title>
+      <search><query>| inputlookup hunt_tracker | where lower(outcome)="inconclusive" | table hunt_id pir_id attack_techniques data_gaps_found data_gaps_closed notes</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="drilldown">none</option></table></panel>
+  </row>
+</dashboard>

@@ -1,0 +1,33 @@
+{
+  "index_patterns": ["hunt-tracker-*"],
+  "priority": 200,
+  "template": {
+    "settings": { "number_of_shards": 1, "number_of_replicas": 1 },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "hunt_id": { "type": "keyword" },
+        "playbook": { "type": "keyword" },
+        "pir_id": { "type": "keyword" },
+        "attack_techniques": { "type": "keyword" },
+        "intel_source": { "type": "keyword" },
+        "intel_received_utc": { "type": "date", "format": "yyyy-MM-dd'T'HH:mm'Z'" },
+        "hunt_started_utc": { "type": "date", "format": "yyyy-MM-dd'T'HH:mm'Z'" },
+        "hunt_completed_utc": { "type": "date", "format": "yyyy-MM-dd'T'HH:mm'Z'" },
+        "platform": { "type": "keyword" },
+        "hunter": { "type": "keyword" },
+        "outcome": { "type": "keyword" },
+        "malicious_clusters": { "type": "integer" },
+        "benign_clusters": { "type": "integer" },
+        "hosts_affected": { "type": "integer" },
+        "data_gaps_found": { "type": "integer" },
+        "data_gaps_closed": { "type": "integer" },
+        "detection_created": { "type": "keyword" },
+        "detection_ref": { "type": "keyword" },
+        "intel_updates": { "type": "integer" },
+        "hours_spent": { "type": "float" },
+        "notes": { "type": "text" }
+      }
+    }
+  }
+}
