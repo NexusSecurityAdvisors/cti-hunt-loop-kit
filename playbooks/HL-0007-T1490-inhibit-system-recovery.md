@@ -5,6 +5,7 @@
 | Hypothesis ID | HL-0007 |
 | ATT&CK | **T1490** Inhibit System Recovery · related: **T1486** Data Encrypted for Impact, **T1047** Windows Management Instrumentation |
 | Tactic(s) | Impact |
+| NIST CSF 2.0 | PR.DS, RC.RP |
 | Platforms | Windows servers and endpoints |
 | Difficulty | Beginner — simple command-line patterns, but a hit demands an immediate response |
 | Queries | [Sigma](../queries/sigma/hl-0007_inhibit_system_recovery.yml) · [KQL](../queries/kql/hl-0007_inhibit_system_recovery.kql) · [SPL](../queries/spl/hl-0007_inhibit_system_recovery.spl) |

@@ -5,6 +5,7 @@
 | Hypothesis ID | HL-0008 |
 | ATT&CK | **T1218** System Binary Proxy Execution · **T1218.005** Mshta · **T1218.010** Regsvr32 · **T1218.011** Rundll32 |
 | Tactic(s) | Stealth |
+| NIST CSF 2.0 | DE.CM, PR.PS |
 | Platforms | Windows endpoints and servers |
 | Difficulty | Beginner |
 | Queries | [Sigma](../queries/sigma/hl-0008_lolbin_proxy_execution.yml) · [KQL](../queries/kql/hl-0008_lolbin_proxy_execution.kql) · [SPL](../queries/spl/hl-0008_lolbin_proxy_execution.spl) |
