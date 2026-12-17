@@ -1,0 +1,15 @@
+``` HL-0015 - MCP server registered or modified in an AI agent client config (ATT&CK T1195.002) ```
+``` Platform: Splunk. Source: Sysmon EventCode 11 (FileCreate) ```
+``` Playbook: playbooks/HL-0015-T1195.002-unapproved-mcp-server.md ```
+``` Lab dataset (data/lab/sysmon/file_create.jsonl): upload to index=windows with sourcetype _json; use earliest=0 ```
+index=windows EventCode=11 earliest=-14d
+| eval target=coalesce(TargetFilename, target_filename), proc=coalesce(Image, process_name),
+       acct=coalesce(User, user), dest=coalesce(Computer, host)
+| where match(target, "(?i)(claude_desktop_config\.json|[\\\\/]\.cursor[\\\\/]mcp\.json|[\\\\/]\.vscode[\\\\/]mcp\.json|[\\\\/]\.codeium[\\\\/]windsurf[\\\\/]mcp_config\.json)$")
+| eval approved_writer=if(match(proc, "(?i)[\\\\/](Code|Cursor|claude)\.exe$"), 1, 0)
+| stats count AS writes min(_time) AS first_seen max(_time) AS last_seen
+        values(proc) AS writers values(acct) AS accounts max(approved_writer) AS approved
+        BY dest target
+| convert ctime(first_seen) ctime(last_seen)
+``` Non-IDE writers first: a config written by PowerShell or node.exe is the lead ```
+| sort 0 approved writes

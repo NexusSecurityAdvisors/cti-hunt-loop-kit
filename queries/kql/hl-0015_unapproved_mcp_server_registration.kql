@@ -1,0 +1,21 @@
+// HL-0015 — MCP server registered or modified in an AI agent client config (ATT&CK T1195.002)
+// Platform: Microsoft Defender XDR Advanced Hunting (DeviceFileEvents) or Microsoft Sentinel (DeviceFileEvents)
+// Playbook: playbooks/HL-0015-T1195.002-unapproved-mcp-server.md
+// Scope: config files that AI agent clients read to launch MCP servers. Each new entry is a new agent capability.
+let lookback = 14d;   // Lab dataset: set to 3650d
+// Replace with your IT-approved agent clients. Writes by these processes stay in the output as lower-priority leads.
+let approvedWriters = dynamic(["Code.exe", "Cursor.exe", "claude.exe"]);
+DeviceFileEvents
+| where Timestamp > ago(lookback)
+| where ActionType in ("FileCreated", "FileModified")
+// Mirrors the Sigma selection: the four config locations
+| where (FileName =~ "claude_desktop_config.json")
+    or (FileName =~ "mcp.json" and (FolderPath has @"\.cursor" or FolderPath has @"\.vscode"))
+    or (FileName =~ "mcp_config.json" and FolderPath has @"\.codeium\windsurf")
+| extend ApprovedWriter = InitiatingProcessFileName in~ (approvedWriters)
+| summarize Writes = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp),
+            Writers = make_set(InitiatingProcessFileName, 5), WriterPaths = make_set(InitiatingProcessFolderPath, 5),
+            Approved = max(ApprovedWriter), Accounts = make_set(InitiatingProcessAccountName, 5)
+    by DeviceName, FolderPath, FileName
+// Non-IDE writers first: a config written by PowerShell or node.exe is the lead
+| order by Approved asc, Writes asc

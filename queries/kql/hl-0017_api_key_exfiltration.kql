@@ -1,0 +1,18 @@
+// HL-0017 — Credential or environment file uploaded with curl or wget (ATT&CK T1552.001, T1567)
+// Platform: Microsoft Defender XDR Advanced Hunting (DeviceProcessEvents) or Microsoft Sentinel
+// Playbook: playbooks/HL-0017-T1552.001-api-key-exfiltration.md
+// Upload flags are the strongest signal. Template files (.env.template) and vault writes show up as benign matches.
+let lookback = 14d;   // Lab dataset: set to 3650d
+let secretPaths = dynamic([".env", ".aws\\credentials", ".npmrc", ".git-credentials"]);
+let uploadFlags = dynamic(["-F ", "--form", "--data-binary", "-T ", "--upload-file", "--data @", "-d @"]);
+DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where FileName in~ ("curl.exe", "wget.exe")
+| where ProcessCommandLine has_any (secretPaths)
+| extend IsUpload = ProcessCommandLine has_any (uploadFlags)
+| extend Destination = extract(@"https?://([^/\s""]+)", 1, ProcessCommandLine)
+| summarize Hits = count(), Hosts = dcount(DeviceName), FirstSeen = min(Timestamp), LastSeen = max(Timestamp),
+            Samples = make_set(ProcessCommandLine, 5), Destinations = make_set(Destination, 5),
+            Uploads = max(IsUpload) by DeviceName, AccountName, InitiatingProcessFileName
+// Uploads to hosts outside the internal namespace first
+| order by Uploads desc, Hits asc

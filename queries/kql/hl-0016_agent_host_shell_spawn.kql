@@ -1,0 +1,26 @@
+// HL-0016 — AI agent or MCP host process spawns a command shell or script interpreter (ATT&CK T1059)
+// Platform: Microsoft Defender XDR Advanced Hunting (DeviceProcessEvents) or Microsoft Sentinel
+// Playbook: playbooks/HL-0016-T1059-agent-host-shell-spawn.md
+// Query 1: shell children of agent hosts. Query 2: outbound connections from the same agent-host processes.
+// Run Query 1 first, then Query 2 for the devices it returns.
+let lookback = 14d;   // Lab dataset: set to 3650d
+let agentHosts = dynamic(["node.exe", "claude.exe"]);      // add your agent or MCP host binaries
+let shells = dynamic(["cmd.exe", "powershell.exe", "pwsh.exe", "bash.exe", "sh.exe"]);
+DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where InitiatingProcessFileName in~ (agentHosts) and FileName in~ (shells)
+| summarize Hits = count(), Hosts = dcount(DeviceName), FirstSeen = min(Timestamp), LastSeen = max(Timestamp),
+            Samples = make_set(ProcessCommandLine, 5), ParentFolders = make_set(InitiatingProcessFolderPath, 3)
+    by DeviceName, AccountName, InitiatingProcessFileName, FileName
+// Rare combinations first: a build script run by a developer is common, a recon command from an MCP server is not
+| order by Hits asc, Hosts asc;
+
+// Query 2 — egress from the same agent-host processes (run after Query 1)
+DeviceNetworkEvents
+| where Timestamp > ago(lookback)
+| where InitiatingProcessFileName in~ ("node.exe", "claude.exe")
+| where not(ipv4_is_private(RemoteIP))
+| summarize Connections = count(), Remotes = make_set(RemoteIP, 10), Urls = make_set(RemoteUrl, 10),
+            FirstSeen = min(Timestamp), LastSeen = max(Timestamp)
+    by DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName
+| order by Connections asc
