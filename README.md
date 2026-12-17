@@ -234,6 +234,7 @@ Suggested hunt program metrics. Track them in [`metrics/hunt-tracker.csv`](metri
 - Mean time from intel receipt to first hunt
 - Data-source gaps identified and closed
 - Intel products updated from hunt findings
+- Board measures: median time to detect, analyst hours per confirmed finding, detections promoted to production, and program cost (`--rate`)
 
 ## Roadmap
 
