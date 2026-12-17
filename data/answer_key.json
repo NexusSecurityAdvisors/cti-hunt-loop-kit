@@ -734,14 +734,6 @@
     "HL-0012": {
       "malicious": [
         {
-          "id": "E-00081",
-          "note": "MFA push bombing of jmiller from anonymizing VPN (203.0.113.99)"
-        },
-        {
-          "id": "E-00082",
-          "note": "MFA push bombing of jmiller from anonymizing VPN (203.0.113.99)"
-        },
-        {
           "id": "E-00083",
           "note": "MFA push bombing of jmiller from anonymizing VPN (203.0.113.99)"
         },
@@ -788,35 +780,43 @@
         {
           "id": "E-00094",
           "note": "MFA push bombing of jmiller from anonymizing VPN (203.0.113.99)"
+        },
+        {
+          "id": "E-00095",
+          "note": "MFA push bombing of jmiller from anonymizing VPN (203.0.113.99)"
+        },
+        {
+          "id": "E-00096",
+          "note": "MFA push bombing of jmiller from anonymizing VPN (203.0.113.99)"
         }
       ],
       "benign_match": [
-        {
-          "id": "E-00128",
-          "note": "Single MFA denial from the office IP (accidental tap or stale prompt), no burst"
-        },
         {
           "id": "E-00132",
           "note": "Single MFA denial from the office IP (accidental tap or stale prompt), no burst"
         },
         {
-          "id": "E-00146",
-          "note": "user05 replaced phone: 3 timeouts from office IP, then help desk re-registered MFA"
-        },
-        {
-          "id": "E-00149",
-          "note": "user05 replaced phone: 3 timeouts from office IP, then help desk re-registered MFA"
-        },
-        {
-          "id": "E-00151",
-          "note": "user05 replaced phone: 3 timeouts from office IP, then help desk re-registered MFA"
-        },
-        {
-          "id": "E-00171",
+          "id": "E-00136",
           "note": "Single MFA denial from the office IP (accidental tap or stale prompt), no burst"
         },
         {
-          "id": "E-00173",
+          "id": "E-00150",
+          "note": "user05 replaced phone: 3 timeouts from office IP, then help desk re-registered MFA"
+        },
+        {
+          "id": "E-00153",
+          "note": "user05 replaced phone: 3 timeouts from office IP, then help desk re-registered MFA"
+        },
+        {
+          "id": "E-00155",
+          "note": "user05 replaced phone: 3 timeouts from office IP, then help desk re-registered MFA"
+        },
+        {
+          "id": "E-00175",
+          "note": "Single MFA denial from the office IP (accidental tap or stale prompt), no burst"
+        },
+        {
+          "id": "E-00177",
           "note": "Single MFA denial from the office IP (accidental tap or stale prompt), no burst"
         }
       ]
@@ -2046,6 +2046,24 @@
         {
           "id": "X-00004",
           "note": "Owner's own auto-clean rule for mailing-list noise from office egress, no external forwarding"
+        }
+      ]
+    },
+    "HL-0021": {
+      "malicious": [
+        {
+          "id": "E-00098",
+          "note": "Refresh token for the illicit Remittance Viewer grant replayed from a hosting ASN new to jmiller"
+        },
+        {
+          "id": "E-00099",
+          "note": "Second replay of the same refresh token from the same new ASN, minutes before the inbox rule"
+        }
+      ],
+      "benign_match": [
+        {
+          "id": "E-00041",
+          "note": "Vendor backup app refreshes its consented grant from its own hosted ASN (verified publisher, CHG ticket)"
         }
       ]
     },

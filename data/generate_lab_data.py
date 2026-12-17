@@ -35,6 +35,7 @@ Licensed Apache-2.0 with the rest of the kit. Standard library only.
 """
 import base64
 import csv
+import ipaddress
 import json
 import random
 from datetime import datetime, timedelta, timezone
@@ -81,7 +82,7 @@ PS = SYS32 + r"\WindowsPowerShell\v1.0\powershell.exe"
 proc_events, reg_events, net_events, sec_events = [], [], [], []
 file_events = []
 signin_events, audit_events, linux_events, dns_events = [], [], [], []
-truth = {f"HL-{n:04d}": {"malicious": [], "benign_match": []} for n in (*range(1, 21), 22)}
+truth = {f"HL-{n:04d}": {"malicious": [], "benign_match": []} for n in range(1, 23)}
 
 
 def ts(day, hh, mm, ss=None):
@@ -430,6 +431,7 @@ for _ in range(25):
                              InitiatedByIp=OFFICE_IP, TargetAppName="", TargetAppId="", ConsentPermissions="",
                              IsAdminConsent=False, PublisherVerified=False))
 EVIL_APP = "9e3b7c1a-55d2-4f0e-b8a4-7c6d2e1f0a93"
+EVIL_APP_NAME_REF = "Remittance Viewer"
 consent(ts(1, 23, 51), "jmiller", ATTACKER_IP, "Remittance Viewer", EVIL_APP, "", op="Add service principal")
 consent(ts(1, 23, 52), "jmiller", ATTACKER_IP, "Remittance Viewer", EVIL_APP,
         "User.Read Mail.Read Files.Read.All offline_access", tags=[("HL-0011", M, "Illicit consent grant: unverified app, mailbox + file scopes, from attacker VPN IP")])
@@ -611,6 +613,36 @@ mbx(ts(3, 13, 5), "Set-InboxRule", "user03", OFFICE_IP, "Name=Mailing lists; Del
     tags=[("HL-0020", B, "Owner's own auto-clean rule for mailing-list noise from office egress, no external forwarding")])
 mbx(ts(4, 9, 0), "New-InboxRule", "user05", OFFICE_IP, "Name=Newsletters; MoveToFolder=Newsletters")
 
+# --------------------------------------------------------------------------- v1.7: refresh-token replay from a new ASN (HL-0021)
+# Non-interactive sign-ins that reuse a refresh token. Explicit app names, so no RNG draws (later sections unchanged).
+REPLAY_IP = "192.0.2.150"        # cloud host rented by the affiliate; ASN never seen for jmiller
+NORTHWIND_IP = "198.51.100.60"   # vendor backup service's own hosted egress (verified publisher, CHG ticket)
+
+
+def token_refresh(t, user, ip, app, tags=()):
+    signin_events.append(dict(_t=t, _tags=list(tags), UserPrincipalName=UPN(user), AppDisplayName=app, IPAddress=ip,
+                              Location="US", ResultType=0, ResultDescription="", AuthenticationRequirement="singleFactorAuthentication",
+                              AuthenticationMethod="", AuthenticationDetail="", ClientAppUsed="Mobile Apps and Desktop clients",
+                              ConditionalAccessStatus="notApplied", IsInteractive=False))
+
+
+token_refresh(ts(1, 9, 5, 0), "jmiller", OFFICE_IP, "Microsoft Outlook")
+token_refresh(ts(2, 0, 21, 0), "jmiller", REPLAY_IP, EVIL_APP_NAME_REF,
+              tags=[("HL-0021", M, "Refresh token for the illicit Remittance Viewer grant replayed from a hosting ASN new to jmiller")])
+token_refresh(ts(2, 0, 27, 0), "jmiller", REPLAY_IP, EVIL_APP_NAME_REF,
+              tags=[("HL-0021", M, "Second replay of the same refresh token from the same new ASN, minutes before the inbox rule")])
+token_refresh(ts(0, 15, 20, 0), "admin_tlee", NORTHWIND_IP, "Northwind Backup for M365",
+              tags=[("HL-0021", B, "Vendor backup app refreshes its consented grant from its own hosted ASN (verified publisher, CHG ticket)")])
+
+# Lab ASN enrichment table (synthetic). Networks are RFC 5737 documentation ranges; ASNs are from the RFC 5398
+# documentation block or the RFC 6996 private-use block. Not a real ASN feed.
+ASN_LOOKUP = [
+    ("198.51.100.10/32", 64500, "Lab Office ISP", "isp"),
+    ("198.51.100.60/32", 64997, "Northwind Backup vendor cloud", "hosting"),
+    ("192.0.2.150/32", 64998, "Lab Cloud Hosting Co", "hosting"),
+    ("203.0.113.99/32", 64999, "Lab VPN Provider", "anonymizer"),
+]
+
 # --------------------------------------------------------------------------- v1.6: OT jump host (HL-0022)
 # Appended after v1.4 and v1.5. Process events on the jump host only; the OT HMI is not in HOSTS, so the random
 # host draws above are unchanged. Malicious: remote-access tool dropped by curl, then RDP to the HMI out of window.
@@ -760,7 +792,17 @@ write_jsonl(OUT / "sysmon/dns_query.jsonl", [dict(UtcTime=iso(e["_t"]), EventID=
             Channel="Microsoft-Windows-Sysmon/Operational", **strip(e)) for e in dns_events])
 write_jsonl(OUT / "linux/process_creation.jsonl", [dict(UtcTime=iso(e["_t"]), EventID=1, EventCode=1,
             Channel="Linux-Sysmon/Operational", **strip(e)) for e in linux_events])
-write_jsonl(OUT / "entra/signinlogs.jsonl", [dict(UtcTime=iso(e["_t"]), **strip(e)) for e in signin_events])
+def enrich_signin(e):
+    """Join each sign-in to the synthetic ASN table (longest match not needed: networks are /32)."""
+    ip = ipaddress.ip_address(e["IPAddress"])
+    hit = next((r for r in ASN_LOOKUP if ip in ipaddress.ip_network(r[0])), None)
+    return {**e, "IsInteractive": e.get("IsInteractive", True), "ASN": hit[1] if hit else None,
+            "ASNOrg": hit[2] if hit else "", "ASNCategory": hit[3] if hit else "unknown"}
+
+
+write_csv(OUT / "reference/asn_lookup.csv", [dict(network=n, ASN=a, ASNOrg=o, ASNCategory=c) for n, a, o, c in ASN_LOOKUP],
+          ["network", "ASN", "ASNOrg", "ASNCategory"])
+write_jsonl(OUT / "entra/signinlogs.jsonl", [dict(UtcTime=iso(e["_t"]), **enrich_signin(strip(e))) for e in signin_events])
 write_jsonl(OUT / "entra/auditlogs.jsonl", [dict(UtcTime=iso(e["_t"]), **strip(e)) for e in audit_events])
 
 write_csv(OUT / "sentinel/SigninLogs.csv", [dict(

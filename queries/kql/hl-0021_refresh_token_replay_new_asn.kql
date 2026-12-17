@@ -1,0 +1,49 @@
+// HL-0021 — Refresh-token replay: non-interactive sign-ins from an ASN new to the user, then a mailbox rule (ATT&CK T1550.001, T1078.004)
+// Platform: Microsoft Sentinel (SigninLogs from Entra ID; OfficeActivity from the Office 365 connector)
+// Playbook: playbooks/HL-0021-T1550.001-refresh-token-replay-new-asn.md
+// IsInteractive == false is a token refresh with no user prompt. ASN fields come from an enrichment watchlist (below).
+let lookback = 14d;       // Lab dataset: set to 3650d
+let followWindow = 2h;    // a mailbox rule created this soon after a replay counts as the follow-on step
+// Synthetic lab table (data/lab/reference/asn_lookup.csv). Production: replace with _GetWatchlist("asn-enrichment")
+// keeping the same columns, with CIDR networks in `network`.
+let asnTable = datatable(network:string, ASN:int, ASNOrg:string, ASNCategory:string) [
+    "198.51.100.10/32", 64500, "Lab Office ISP", "isp",
+    "198.51.100.60/32", 64997, "Northwind Backup vendor cloud", "hosting",
+    "192.0.2.150/32", 64998, "Lab Cloud Hosting Co", "hosting",
+    "203.0.113.99/32", 64999, "Lab VPN Provider", "anonymizer"
+];
+let signins = SigninLogs
+    | where TimeGenerated > ago(lookback)
+    | where ResultType == "0"
+    | extend User = tolower(UserPrincipalName)
+    | evaluate ipv4_lookup(asnTable, IPAddress, network, return_unmatched=true);
+// Baseline: the ASNs each user has signed in from interactively in the lookback window (the user's own sessions)
+let knownAsns = signins
+    | where IsInteractive == true
+    | summarize KnownAsns = make_set(ASN, 50) by User;
+// Replays: token refreshes whose ASN is not in the user's interactive baseline, or is hosting or anonymizer infrastructure
+let replays = signins
+    | where IsInteractive == false
+    | join kind=leftouter knownAsns on User
+    | extend NewAsn = isnull(KnownAsns) or not(set_has_element(KnownAsns, ASN))
+    | where NewAsn or ASNCategory in ("hosting", "anonymizer");
+// Follow-on: mailbox rules that forward, redirect or delete mail
+let rules = OfficeActivity
+    | where TimeGenerated > ago(lookback)
+    | where Operation in~ ("New-InboxRule", "Set-InboxRule")
+    | where Parameters has_any ("ForwardTo", "ForwardAsAttachmentTo", "RedirectTo", "DeleteMessage")
+    | extend User = tolower(UserId)
+    | project User, RuleTime = TimeGenerated, RuleOperation = Operation, RuleClientIp = ClientIP;
+replays
+| join kind=leftouter rules on User
+| extend RuleAfterReplay = RuleTime between (TimeGenerated .. (TimeGenerated + followWindow))
+| summarize Replays = dcount(TimeGenerated), FirstReplay = min(TimeGenerated), LastReplay = max(TimeGenerated),
+            ReplayIps = make_set(IPAddress, 10), Asns = make_set(ASN, 10), AsnOrgs = make_set(ASNOrg, 10),
+            AsnCategories = make_set(ASNCategory, 10), Apps = make_set(AppDisplayName, 10),
+            RulesAfterReplay = countif(RuleAfterReplay), RuleOperations = make_set_if(RuleOperation, RuleAfterReplay),
+            RuleClientIps = make_set_if(RuleClientIp, RuleAfterReplay)
+    by User
+| extend RiskScore = toint(RulesAfterReplay > 0) + toint(set_has_element(AsnCategories, "anonymizer"))
+                    + toint(set_has_element(AsnCategories, "hosting"))
+// Replay followed by a mailbox rule first; vendor refreshes from their own hosting sort below (triage, do not auto-close)
+| order by RulesAfterReplay desc, RiskScore desc, Replays desc
