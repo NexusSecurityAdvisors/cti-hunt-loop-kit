@@ -9,7 +9,7 @@
 | [TaHiTI methodology](https://www.betaalvereniging.nl/wp-content/uploads/2026/03/TaHiTI-Threat-Hunting-Methodology-whitepaper.pdf) | Hunt process with CTI as an input |
 | [ThreatHunting Project, Sqrrl archive](https://threathunting.net/sqrrl-archive) | Hunting Maturity Model and the hunting loop |
 | [CTI-CMM](https://cti-cmm.org) | Mapping CTI services to security functions |
-| [Psychology of Intelligence Analysis](https://www.cia.gov/resources/csi/static/Pyschology-of-Intelligence-Analysis.pdf) | Cognitive bias and analytic method |
+| [Psychology of Intelligence Analysis](https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2) | Cognitive bias and analytic method |
 | [ICD 203](https://www.dni.gov/files/documents/ICD/ICD-203.pdf) | Likelihood and confidence language |
 | [NIST CSF 2.0](https://doi.org/10.6028/NIST.CSWP.29) | ID.RA-02 and ID.RA-03 evidence |
 | [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Prioritizing vulnerability hunts |
