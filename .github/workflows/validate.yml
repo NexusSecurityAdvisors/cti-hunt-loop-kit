@@ -68,6 +68,9 @@ jobs:
       - name: Run every Sigma rule against the lab answer key
         run: python tests/test_lab_detections.py
 
+      - name: Static checks for KQL and SPL queries (syntax and vocabulary)
+        run: python tests/test_query_syntax.py
+
       - name: Repository consistency (playbooks, queries, links)
         run: python tests/test_repo_consistency.py
 
