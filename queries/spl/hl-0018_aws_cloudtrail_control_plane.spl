@@ -1,0 +1,16 @@
+``` HL-0018 - AWS console login without MFA, access key created, or CloudTrail stopped (ATT&CK T1078.004, T1562.008, T1098.001) ```
+``` Platform: Splunk with the Splunk Add-on for AWS (sourcetype aws:cloudtrail). Field names follow that add-on; check them in your version. ```
+``` Playbook: playbooks/HL-0018-T1078.004-aws-cloudtrail-control-plane.md ```
+``` Lab dataset (data/lab/aws/cloudtrail.jsonl): index=aws sourcetype=aws:cloudtrail, use earliest=0 ```
+index=aws sourcetype=aws:cloudtrail earliest=-14d
+| eval user=coalesce(userName, 'userIdentity.userName'), src=coalesce(sourceIPAddress, src_ip)
+| where (eventSource="signin.amazonaws.com" AND eventName="ConsoleLogin" AND mfaUsed="No")
+     OR (eventSource="cloudtrail.amazonaws.com" AND eventName IN ("StopLogging", "DeleteTrail"))
+     OR eventName="CreateAccessKey"
+| eval signal=case(eventName="ConsoleLogin", "console_no_mfa", eventName="CreateAccessKey", "access_key_created", true(), "trail_impaired")
+| eval from_ci=if(src="198.51.100.44", 1, 0)
+| stats count AS events min(_time) AS first_seen max(_time) AS last_seen values(signal) AS signals values(src) AS source_ips
+        BY user from_ci
+| convert ctime(first_seen) ctime(last_seen)
+``` Unknown source addresses first ```
+| sort 0 from_ci -events

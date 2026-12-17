@@ -12,6 +12,10 @@ All hosts, users and IPs are invented. External addresses come from the document
 | `lab/sysmon/registry_set.jsonl` | Sysmon Event ID 13 (`TargetObject`, `Details`, `Image`) | Sigma `registry_set`, SPL |
 | `lab/sysmon/network_connection.jsonl` | Sysmon Event ID 3 (`DestinationIp`, `DestinationHostname`, `DestinationPort`) | SPL pivots |
 | `lab/sysmon/file_create.jsonl` | Sysmon Event ID 11 (`TargetFilename`, `Image`) | SPL pivots |
+| `lab/aws/cloudtrail.jsonl` | AWS CloudTrail records (`eventName`, `sourceIPAddress`, `mfaUsed`) | Sigma aws cloudtrail / SPL |
+| `lab/azure/activitylog.jsonl` | Azure Activity Log records (`OperationNameValue`, `Caller`, `RoleDefinitionName`) | Sigma azure activitylogs / SPL |
+| `lab/m365/exchange.jsonl` | Exchange Online audit records (`Operation`, `Parameters`, `ClientIP`) | Sigma m365 exchange / SPL |
+| `lab/sentinel/AWSCloudTrail.csv`, `AzureActivity.csv`, `OfficeActivity.csv` | Sentinel schemas for the new hunts (column names to check against your workspace) | KQL |
 | `lab/security/security.jsonl` | Security 4624 / 4769 (`TargetUserName`, `ServiceName`, `TicketEncryptionType`, `IpAddress`, `LogonType`) | Sigma `service: security`, SPL |
 | `lab/sysmon/dns_query.jsonl` | Sysmon Event ID 22 (`QueryName`, `QueryType`, `Image`) | Sigma `dns_query`, SPL |
 | `lab/linux/process_creation.jsonl` | Sysmon for Linux Event ID 1 (`Image`, `CommandLine`, `ParentImage`, `User`) | Sigma `product: linux`, SPL |

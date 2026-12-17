@@ -1,0 +1,18 @@
+// HL-0020 — Exchange Online inbox rule forwards, redirects or deletes mail (ATT&CK T1114.003, T1550.001)
+// Platform: Microsoft Sentinel (OfficeActivity table, Office 365 connector with Exchange enabled)
+// Playbook: playbooks/HL-0020-T1114.003-saas-token-mailbox-abuse.md
+// Run this after HL-0011 and HL-0012 for the same accounts: a rule created shortly after a new consent or
+// a sign-in from an unfamiliar address is the strongest version of this hunt.
+let lookback = 14d;   // Lab dataset: set to 3650d
+let riskParams = dynamic(["ForwardTo", "ForwardAsAttachmentTo", "RedirectTo", "DeleteMessage"]);
+OfficeActivity
+| where TimeGenerated > ago(lookback)
+| where Operation in~ ("New-InboxRule", "Set-InboxRule")
+| where Parameters has_any (riskParams)
+| extend ForwardsExternally = Parameters has_any ("ForwardTo", "ForwardAsAttachmentTo", "RedirectTo")
+                             and not(Parameters has "lab.example")
+| summarize Events = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+            Params = make_set(Parameters, 5), ClientIps = make_set(ClientIP, 5), ExternalForward = max(ForwardsExternally)
+    by UserId, Operation
+// External forwarding first, then deletions; internal delegate rules last
+| order by ExternalForward desc, Events desc

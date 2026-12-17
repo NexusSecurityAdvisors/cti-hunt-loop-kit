@@ -1,0 +1,20 @@
+// HL-0018 — AWS console login without MFA, access key created, or CloudTrail stopped (ATT&CK T1078.004, T1562.008, T1098.001)
+// Platform: Microsoft Sentinel with the AWS connector (AWSCloudTrail table)
+// Playbook: playbooks/HL-0018-T1078.004-aws-cloudtrail-control-plane.md
+let lookback = 14d;   // Lab dataset: set to 3650d
+// Planned change windows and CI runners you have approved. Matches are kept, but tagged so triage can separate them.
+let ciEgress = dynamic(["198.51.100.44"]);
+AWSCloudTrail
+| where TimeGenerated > ago(lookback)
+| where (EventSource == "signin.amazonaws.com" and EventName == "ConsoleLogin" and MfaUsed == "No")
+    or (EventSource == "cloudtrail.amazonaws.com" and EventName in ("StopLogging", "DeleteTrail"))
+    or (EventName == "CreateAccessKey")
+| extend Signal = case(EventName == "ConsoleLogin", "console_no_mfa",
+                       EventName == "CreateAccessKey", "access_key_created",
+                       "trail_impaired")
+| extend FromCiRunner = SourceIpAddress in (ciEgress)
+| summarize Events = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+            Signals = make_set(Signal), SourceIps = make_set(SourceIpAddress, 5), Regions = make_set(AWSRegion, 5)
+    by UserIdentityUserName, UserIdentityType, FromCiRunner
+// Anything from an address you do not recognise first
+| order by FromCiRunner asc, Events desc

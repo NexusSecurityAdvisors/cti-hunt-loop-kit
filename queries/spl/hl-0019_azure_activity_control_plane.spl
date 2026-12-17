@@ -1,0 +1,14 @@
+``` HL-0019 - Azure Owner grant or diagnostic setting deleted in the Activity Log (ATT&CK T1098.003, T1562.008) ```
+``` Platform: Splunk with the Microsoft Azure Add-on (sourcetype mscs:azure:eventhub, activity log category). Check field names in your add-on version. ```
+``` Playbook: playbooks/HL-0019-T1098.003-azure-activity-control-plane.md ```
+``` Lab dataset (data/lab/azure/activitylog.jsonl): index=azure, use earliest=0 ```
+index=azure earliest=-14d
+| where status="Success"
+| eval op=coalesce(operationName, OperationNameValue), caller=coalesce(caller, Caller), ip=coalesce(callerIpAddress, CallerIpAddress), role=coalesce(RoleDefinitionName, "")
+| where (op="Microsoft.Authorization/roleAssignments/write" AND (role="Owner" OR role="User Access Administrator"))
+     OR op="Microsoft.Insights/diagnosticSettings/delete"
+| eval action=if(like(op, "%roleAssignments%"), "privileged_role_granted", "diagnostic_setting_deleted")
+| stats count AS events min(_time) AS first_seen max(_time) AS last_seen values(action) AS actions values(ip) AS caller_ips
+        values(resourceGroup) AS resource_groups BY caller
+| convert ctime(first_seen) ctime(last_seen)
+| sort 0 -events

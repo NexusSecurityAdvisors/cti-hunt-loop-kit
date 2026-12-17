@@ -22,6 +22,10 @@ Output (written next to this script, under ./lab):
   mde/DeviceNetworkEvents.csv
   sentinel/SecurityEvent.csv      Sentinel SecurityEvent schema (KQL)
   sysmon/file_create.jsonl        Sysmon EID 11  (Sigma file_event / SPL): AI agent and MCP config writes
+  aws/cloudtrail.jsonl            AWS CloudTrail (Sigma aws cloudtrail / SPL)                 HL-0018
+  azure/activitylog.jsonl         Azure Activity Log (Sigma azure activitylogs / SPL)         HL-0019
+  m365/exchange.jsonl             Exchange Online audit, flattened (Sigma m365 exchange / SPL) HL-0020
+  sentinel/AWSCloudTrail.csv, AzureActivity.csv, OfficeActivity.csv   Sentinel schemas (KQL)
   mde/DeviceFileEvents.csv        Defender XDR DeviceFileEvents (KQL)
   ../answer_key.json              Ground truth per hunt (facilitators only)
 
@@ -77,7 +81,7 @@ PS = SYS32 + r"\WindowsPowerShell\v1.0\powershell.exe"
 proc_events, reg_events, net_events, sec_events = [], [], [], []
 file_events = []
 signin_events, audit_events, linux_events, dns_events = [], [], [], []
-truth = {f"HL-{n:04d}": {"malicious": [], "benign_match": []} for n in range(1, 18)}
+truth = {f"HL-{n:04d}": {"malicious": [], "benign_match": []} for n in range(1, 21)}
 
 
 def ts(day, hh, mm, ss=None):
@@ -548,6 +552,65 @@ proc(ts(3, 9, 14, 0), DEV_BENIGN, SYS32 + r"\curl.exe",
      VSCODE, user=f"{DOMAIN}\\{USERS[DEV_BENIGN]}",
      tags=[("HL-0017", B, "Developer uploads a .env.template (no live values) to the internal vault, change ticket CHG-2201")])
 
+# --------------------------------------------------------------------------- v1.5: AWS, Azure control plane, Exchange mailbox
+# Cloud control-plane and SaaS mailbox events for HL-0018 to HL-0020. Deterministic; no RNG draws.
+cloud_events, azure_events, mailbox_events = [], [], []
+CI_IP = "198.51.100.44"   # hosted CI runner egress (benign look-alikes)
+
+
+def aws(t, user, event_name, ip, tags=(), mfa="N/A", source="cloudtrail.amazonaws.com", **extra):
+    cloud_events.append(dict(_t=t, _tags=list(tags), eventSource=source, eventName=event_name, awsRegion="us-east-1",
+                             sourceIPAddress=ip, userName=user, userType="IAMUser", mfaUsed=mfa, errorCode="", **extra))
+
+
+def az(t, op, caller, ip, tags=(), role="", status="Success"):
+    azure_events.append(dict(_t=t, _tags=list(tags), OperationNameValue=op, ActivityStatusValue=status, Caller=caller,
+                             CallerIpAddress=ip, ResourceGroup="rg-platform", RoleDefinitionName=role))
+
+
+def mbx(t, op, user, ip, params, tags=()):
+    mailbox_events.append(dict(_t=t, _tags=list(tags), Operation=op, UserId=UPN(user), ClientIP=ip, Parameters=params,
+                               ResultStatus="Succeeded", Workload="Exchange"))
+
+
+# AWS: console login without MFA, access key minted, and trail stopped by the attacker session
+aws(ts(1, 23, 58), "jmiller-admin", "ConsoleLogin", ATTACKER_IP, mfa="No", source="signin.amazonaws.com",
+    tags=[("HL-0018", M, "Console login to an admin IAM user without MFA from the anonymizing VPN (203.0.113.99)")])
+aws(ts(2, 0, 40), "jmiller-admin", "CreateAccessKey", ATTACKER_IP, mfa="No", targetUser="backup-admin",
+    tags=[("HL-0018", M, "Long-lived access key created for backup-admin from the attacker session")])
+aws(ts(2, 0, 44), "jmiller-admin", "StopLogging", ATTACKER_IP, mfa="No", trailName="org-trail",
+    tags=[("HL-0018", M, "CloudTrail StopLogging on org-trail: defense impairment")])
+# AWS benign look-alikes: planned trail maintenance and a Terraform key rotation; routine MFA console logins (no match)
+aws(ts(0, 15, 2), "admin_tlee", "StopLogging", OFFICE_IP, trailName="org-trail",
+    tags=[("HL-0018", B, "Planned trail maintenance (CHG-2230): StopLogging on org-trail, restarted 40 minutes later")])
+aws(ts(0, 15, 42), "admin_tlee", "StartLogging", OFFICE_IP, trailName="org-trail")
+aws(ts(2, 10, 5), "svc-terraform", "CreateAccessKey", CI_IP, targetUser="backup-admin",
+    tags=[("HL-0018", B, "Terraform pipeline rotates the backup-admin key (CHG-2240) from the CI runner egress")])
+aws(ts(0, 8, 15), "admin_rgomez", "ConsoleLogin", OFFICE_IP, mfa="Yes", source="signin.amazonaws.com")
+
+# Azure Activity Log: subscription Owner granted and a diagnostic setting deleted by the attacker session
+az(ts(2, 0, 6), "Microsoft.Authorization/roleAssignments/write", "jmiller@lab.example", ATTACKER_IP, role="Owner",
+   tags=[("HL-0019", M, "Owner role granted to a user on the production subscription from the attacker VPN IP")])
+az(ts(2, 0, 14), "Microsoft.Insights/diagnosticSettings/delete", "jmiller@lab.example", ATTACKER_IP,
+   tags=[("HL-0019", M, "Activity Log diagnostic setting deleted to stop forwarding control-plane logs")])
+# Azure benign look-alikes: approved on-call Owner grant and a logging migration; routine Contributor grant (no match)
+az(ts(1, 9, 30), "Microsoft.Authorization/roleAssignments/write", "admin_tlee@lab.example", OFFICE_IP, role="Owner",
+   tags=[("HL-0019", B, "Owner granted to the platform on-call group (CHG-2251) from office egress")])
+az(ts(0, 16, 0), "Microsoft.Insights/diagnosticSettings/delete", "admin_rgomez@lab.example", OFFICE_IP,
+   tags=[("HL-0019", B, "Diagnostic setting replaced during the Log Analytics migration (CHG-2255)")])
+az(ts(3, 10, 11), "Microsoft.Authorization/roleAssignments/write", "gh-deploy-sp", CI_IP, role="Contributor")
+
+# Exchange Online audit: forwarding and delete rules created after the attacker session; benign delegate and owner rules
+mbx(ts(2, 0, 30), "New-InboxRule", "jmiller", ATTACKER_IP, "Name=Collect; ForwardTo=ext-collect@lab-external.example",
+    tags=[("HL-0020", M, "Inbox rule forwards all mail to an external address from the attacker session")])
+mbx(ts(2, 0, 33), "Set-InboxRule", "jmiller", ATTACKER_IP, "Name=Collect; DeleteMessage=True",
+    tags=[("HL-0020", M, "Rule edited to delete forwarded copies so the mailbox owner does not see them")])
+mbx(ts(1, 8, 40), "New-InboxRule", "admin_rgomez", OFFICE_IP, "Name=Leave delegate; ForwardTo=ddelegate@lab.example",
+    tags=[("HL-0020", B, "Delegate forwarding to an internal mailbox during leave (HR-881): internal destination")])
+mbx(ts(3, 13, 5), "Set-InboxRule", "user03", OFFICE_IP, "Name=Mailing lists; DeleteMessage=True",
+    tags=[("HL-0020", B, "Owner's own auto-clean rule for mailing-list noise from office egress, no external forwarding")])
+mbx(ts(4, 9, 0), "New-InboxRule", "user05", OFFICE_IP, "Name=Newsletters; MoveToFolder=Newsletters")
+
 # --------------------------------------------------------------------------- write outputs
 def iso(t):
     return t.strftime("%Y-%m-%dT%H:%M:%S.") + f"{t.microsecond // 1000:03d}Z"
@@ -563,7 +626,7 @@ def finalize(events, prefix):
 
 for evs, p in ((proc_events, "P"), (reg_events, "R"), (net_events, "N"), (sec_events, "S"),
                (signin_events, "E"), (audit_events, "A"), (linux_events, "L"), (dns_events, "D"),
-               (file_events, "F")):
+               (file_events, "F"), (cloud_events, "C"), (azure_events, "Z"), (mailbox_events, "X")):
     finalize(evs, p)
 
 
@@ -719,6 +782,35 @@ write_csv(OUT / "mde/DeviceProcessEvents_Linux.csv", [dict(
     ProcessId=e["ProcessId"], ReportId=e["LabEventId"]) for e in linux_events],
     ["Timestamp", "DeviceName", "ActionType", "FileName", "FolderPath", "ProcessCommandLine", "AccountName",
      "InitiatingProcessFileName", "InitiatingProcessFolderPath", "ProcessId", "ReportId"])
+
+# v1.5 outputs: cloud control plane, Azure Activity Log, Exchange audit (Sentinel and Splunk shapes)
+write_jsonl(OUT / "aws/cloudtrail.jsonl", [dict(UtcTime=iso(e["_t"]), eventTime=iso(e["_t"]),
+    **{k: v for k, v in e.items() if not k.startswith("_")}) for e in cloud_events])
+write_jsonl(OUT / "azure/activitylog.jsonl", [dict(UtcTime=iso(e["_t"]), **{k: v for k, v in e.items() if not k.startswith("_")})
+    for e in azure_events])
+write_jsonl(OUT / "m365/exchange.jsonl", [dict(UtcTime=iso(e["_t"]), **{k: v for k, v in e.items() if not k.startswith("_")})
+    for e in mailbox_events])
+
+write_csv(OUT / "sentinel/AWSCloudTrail.csv", [dict(
+    TimeGenerated=iso(e["_t"]), EventSource=e["eventSource"], EventName=e["eventName"], AWSRegion=e["awsRegion"],
+    SourceIpAddress=e["sourceIPAddress"], UserIdentityUserName=e["userName"], UserIdentityType=e["userType"],
+    MfaUsed=e["mfaUsed"], ErrorCode=e["errorCode"], LabEventId=e["LabEventId"]) for e in cloud_events],
+    ["TimeGenerated", "EventSource", "EventName", "AWSRegion", "SourceIpAddress", "UserIdentityUserName",
+     "UserIdentityType", "MfaUsed", "ErrorCode", "LabEventId"])
+
+write_csv(OUT / "sentinel/AzureActivity.csv", [dict(
+    TimeGenerated=iso(e["_t"]), OperationNameValue=e["OperationNameValue"], ActivityStatusValue=e["ActivityStatusValue"],
+    Caller=e["Caller"], CallerIpAddress=e["CallerIpAddress"], ResourceGroup=e["ResourceGroup"],
+    Properties=json.dumps({"roleDefinitionName": e["RoleDefinitionName"]}) if e["RoleDefinitionName"] else "{}",
+    LabEventId=e["LabEventId"]) for e in azure_events],
+    ["TimeGenerated", "OperationNameValue", "ActivityStatusValue", "Caller", "CallerIpAddress", "ResourceGroup",
+     "Properties", "LabEventId"])
+
+write_csv(OUT / "sentinel/OfficeActivity.csv", [dict(
+    TimeGenerated=iso(e["_t"]), Operation=e["Operation"], UserId=e["UserId"], ClientIP=e["ClientIP"],
+    Parameters=e["Parameters"], ResultStatus=e["ResultStatus"], OfficeWorkload=e["Workload"], LabEventId=e["LabEventId"])
+    for e in mailbox_events],
+    ["TimeGenerated", "Operation", "UserId", "ClientIP", "Parameters", "ResultStatus", "OfficeWorkload", "LabEventId"])
 
 KEY.write_text(json.dumps({
     "_readme": "Ground truth for the lab dataset. Facilitators only - do not share with attendees before the debrief.",

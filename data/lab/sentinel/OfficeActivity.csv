@@ -1,0 +1,6 @@
+TimeGenerated,Operation,UserId,ClientIP,Parameters,ResultStatus,OfficeWorkload,LabEventId
+2026-10-06T08:40:21.000Z,New-InboxRule,admin_rgomez@lab.example,198.51.100.10,Name=Leave delegate; ForwardTo=ddelegate@lab.example,Succeeded,Exchange,X-00001
+2026-10-07T00:30:31.000Z,New-InboxRule,jmiller@lab.example,203.0.113.99,Name=Collect; ForwardTo=ext-collect@lab-external.example,Succeeded,Exchange,X-00002
+2026-10-07T00:33:49.000Z,Set-InboxRule,jmiller@lab.example,203.0.113.99,Name=Collect; DeleteMessage=True,Succeeded,Exchange,X-00003
+2026-10-08T13:05:13.000Z,Set-InboxRule,user03@lab.example,198.51.100.10,Name=Mailing lists; DeleteMessage=True,Succeeded,Exchange,X-00004
+2026-10-09T09:00:08.000Z,New-InboxRule,user05@lab.example,198.51.100.10,Name=Newsletters; MoveToFolder=Newsletters,Succeeded,Exchange,X-00005

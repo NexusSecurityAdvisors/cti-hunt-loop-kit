@@ -33,6 +33,9 @@ SOURCES = {  # (product, category, service) -> lab file
     ("linux", "process_creation", None): LAB / "linux" / "process_creation.jsonl",
     ("azure", None, "signinlogs"): LAB / "entra" / "signinlogs.jsonl",
     ("azure", None, "auditlogs"): LAB / "entra" / "auditlogs.jsonl",
+    ("aws", None, "cloudtrail"): LAB / "aws" / "cloudtrail.jsonl",
+    ("azure", None, "activitylogs"): LAB / "azure" / "activitylog.jsonl",
+    ("m365", None, "exchange"): LAB / "m365" / "exchange.jsonl",
 }
 
 

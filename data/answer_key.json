@@ -1978,6 +1978,76 @@
           "note": "Developer uploads a .env.template (no live values) to the internal vault, change ticket CHG-2201"
         }
       ]
+    },
+    "HL-0018": {
+      "malicious": [
+        {
+          "id": "C-00004",
+          "note": "Console login to an admin IAM user without MFA from the anonymizing VPN (203.0.113.99)"
+        },
+        {
+          "id": "C-00005",
+          "note": "Long-lived access key created for backup-admin from the attacker session"
+        },
+        {
+          "id": "C-00006",
+          "note": "CloudTrail StopLogging on org-trail: defense impairment"
+        }
+      ],
+      "benign_match": [
+        {
+          "id": "C-00002",
+          "note": "Planned trail maintenance (CHG-2230): StopLogging on org-trail, restarted 40 minutes later"
+        },
+        {
+          "id": "C-00007",
+          "note": "Terraform pipeline rotates the backup-admin key (CHG-2240) from the CI runner egress"
+        }
+      ]
+    },
+    "HL-0019": {
+      "malicious": [
+        {
+          "id": "Z-00003",
+          "note": "Owner role granted to a user on the production subscription from the attacker VPN IP"
+        },
+        {
+          "id": "Z-00004",
+          "note": "Activity Log diagnostic setting deleted to stop forwarding control-plane logs"
+        }
+      ],
+      "benign_match": [
+        {
+          "id": "Z-00001",
+          "note": "Diagnostic setting replaced during the Log Analytics migration (CHG-2255)"
+        },
+        {
+          "id": "Z-00002",
+          "note": "Owner granted to the platform on-call group (CHG-2251) from office egress"
+        }
+      ]
+    },
+    "HL-0020": {
+      "malicious": [
+        {
+          "id": "X-00002",
+          "note": "Inbox rule forwards all mail to an external address from the attacker session"
+        },
+        {
+          "id": "X-00003",
+          "note": "Rule edited to delete forwarded copies so the mailbox owner does not see them"
+        }
+      ],
+      "benign_match": [
+        {
+          "id": "X-00001",
+          "note": "Delegate forwarding to an internal mailbox during leave (HR-881): internal destination"
+        },
+        {
+          "id": "X-00004",
+          "note": "Owner's own auto-clean rule for mailing-list noise from office egress, no external forwarding"
+        }
+      ]
     }
   }
 }
