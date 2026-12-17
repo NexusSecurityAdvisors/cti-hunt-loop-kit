@@ -1,0 +1,12 @@
+``` HL-0020 - Exchange Online inbox rule forwards, redirects or deletes mail (ATT&CK T1114.003, T1550.001) ```
+``` Platform: Splunk with the Splunk Add-on for Microsoft Office 365 (Management Activity API, sourcetype o365:management:activity). ```
+``` Playbook: playbooks/HL-0020-T1114.003-saas-token-mailbox-abuse.md ```
+``` Lab dataset (data/lab/m365/exchange.jsonl): index=m365, use earliest=0 ```
+index=m365 earliest=-14d
+| where Operation IN ("New-InboxRule", "Set-InboxRule")
+| where match(Parameters, "(ForwardTo|ForwardAsAttachmentTo|RedirectTo|DeleteMessage)")
+| eval external_forward=if(match(Parameters, "(ForwardTo|ForwardAsAttachmentTo|RedirectTo)") AND NOT match(Parameters, "lab\.example"), 1, 0)
+| stats count AS events min(_time) AS first_seen max(_time) AS last_seen values(Parameters) AS params values(ClientIP) AS client_ips
+        max(external_forward) AS external_forward BY UserId Operation
+| convert ctime(first_seen) ctime(last_seen)
+| sort 0 -external_forward -events

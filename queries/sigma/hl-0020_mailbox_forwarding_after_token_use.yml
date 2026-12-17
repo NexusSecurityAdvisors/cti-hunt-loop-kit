@@ -1,0 +1,38 @@
+title: HL-0020 Exchange Inbox Rule Forwards or Deletes Mail
+id: effea1e3-bd99-4355-8a11-2c5e4d05781e
+status: experimental
+description: |
+    Hunt query for the CTI Hunt Loop Kit (playbook HL-0020). New or edited Exchange Online inbox rules that forward,
+    redirect or delete messages. After a token-based compromise this is how an attacker collects mail and hides
+    the trail from the mailbox owner. Delegate forwarding and personal clean-up rules are expected benign matches;
+    triage the destination and the client IP.
+references:
+    - https://attack.mitre.org/techniques/T1114/003/
+    - https://attack.mitre.org/techniques/T1550/001/
+    - https://github.com/NexusSecurityAdvisors/cti-hunt-loop-kit/blob/main/playbooks/HL-0020-T1114.003-saas-token-mailbox-abuse.md
+author: Dan Sorensen
+date: 2026-12-17
+tags:
+    - attack.collection
+    - attack.t1114.003
+    - attack.defense-evasion
+    - attack.t1550.001
+logsource:
+    product: m365
+    service: exchange
+detection:
+    selection_op:
+        Operation:
+            - 'New-InboxRule'
+            - 'Set-InboxRule'
+    selection_param:
+        Parameters|contains:
+            - 'ForwardTo'
+            - 'ForwardAsAttachmentTo'
+            - 'RedirectTo'
+            - 'DeleteMessage'
+    condition: selection_op and selection_param
+falsepositives:
+    - Delegate forwarding during leave or role coverage, to an internal mailbox
+    - Owner-created clean-up rules for mailing lists or alerts
+level: high

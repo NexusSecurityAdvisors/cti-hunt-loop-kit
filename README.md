@@ -83,7 +83,7 @@ cti-hunt-loop-kit/
 └── CHANGELOG.md        # Release notes
 ```
 
-> **Status:** v1.3. Seventeen ATT&CK-mapped playbooks covering Windows, Linux, DNS, Microsoft Entra ID and AI agent hosts (MCP, agent tool use, credential exposure), each with Sigma, KQL and SPL. Also includes a synthetic lab dataset, a full workshop, a metrics tracker and an ATT&CK Navigator coverage layer. See the roadmap below.
+> **Status:** v1.3. Twenty ATT&CK-mapped playbooks covering Windows, Linux, DNS, Microsoft Entra ID, AWS, Azure, Microsoft 365 and AI agent hosts (MCP, agent tool use, credential exposure), each with Sigma, KQL and SPL. Also includes a synthetic lab dataset, a full workshop, a metrics tracker and an ATT&CK Navigator coverage layer. See the roadmap below.
 
 ## Playbooks
 
@@ -108,6 +108,9 @@ Together, the playbooks follow a typical human-operated ransomware intrusion, fr
 | [HL-0015](playbooks/HL-0015-T1195.002-unapproved-mcp-server.md) | Unapproved MCP server registered in an AI agent client | T1195.002, T1072 | Intermediate | [Sigma](queries/sigma/hl-0015_unapproved_mcp_server_registration.yml) · [KQL](queries/kql/hl-0015_unapproved_mcp_server_registration.kql) · [SPL](queries/spl/hl-0015_unapproved_mcp_server_registration.spl) |
 | [HL-0016](playbooks/HL-0016-T1059-agent-host-shell-spawn.md) | AI agent host spawns a command shell and reaches out | T1059, T1059.001, T1059.003 | Intermediate | [Sigma](queries/sigma/hl-0016_agent_host_shell_spawn.yml) · [KQL](queries/kql/hl-0016_agent_host_shell_spawn.kql) · [SPL](queries/spl/hl-0016_agent_host_shell_spawn.spl) |
 | [HL-0017](playbooks/HL-0017-T1552.001-api-key-exfiltration.md) | Credential files uploaded from a developer endpoint | T1552.001, T1567 | Intermediate | [Sigma](queries/sigma/hl-0017_agent_linked_credential_upload.yml) · [KQL](queries/kql/hl-0017_api_key_exfiltration.kql) · [SPL](queries/spl/hl-0017_api_key_exfiltration.spl) |
+| [HL-0018](playbooks/HL-0018-T1078.004-aws-cloudtrail-control-plane.md) | AWS console access without MFA, access keys minted, CloudTrail stopped | T1078.004, T1562.008, T1098.001 | Intermediate | [Sigma](queries/sigma/hl-0018_aws_cloudtrail_control_plane.yml) · [KQL](queries/kql/hl-0018_aws_cloudtrail_control_plane.kql) · [SPL](queries/spl/hl-0018_aws_cloudtrail_control_plane.spl) |
+| [HL-0019](playbooks/HL-0019-T1098.003-azure-activity-control-plane.md) | Azure Owner granted and diagnostic settings removed | T1098.003, T1562.008 | Intermediate | [Sigma](queries/sigma/hl-0019_azure_activity_control_plane.yml) · [KQL](queries/kql/hl-0019_azure_activity_control_plane.kql) · [SPL](queries/spl/hl-0019_azure_activity_control_plane.spl) |
+| [HL-0020](playbooks/HL-0020-T1114.003-saas-token-mailbox-abuse.md) | Mailbox forwarding and deletion rules after token use | T1114.003, T1550.001 | Intermediate | [Sigma](queries/sigma/hl-0020_mailbox_forwarding_after_token_use.yml) · [KQL](queries/kql/hl-0020_mailbox_forwarding_after_token_use.kql) · [SPL](queries/spl/hl-0020_mailbox_forwarding_after_token_use.spl) |
 
 ATT&CK tactic names follow ATT&CK v19 and later, where *Defense Evasion* is split into **Stealth** and **Defense Impairment**. The Navigator layer targets the current release (see [`navigator/COVERAGE.md`](navigator/COVERAGE.md)).
 

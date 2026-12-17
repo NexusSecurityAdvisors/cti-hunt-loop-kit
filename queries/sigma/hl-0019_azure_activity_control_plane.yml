@@ -1,0 +1,37 @@
+title: HL-0019 Azure Owner Grant or Diagnostic Setting Deleted in Activity Log
+id: 7dc4e0b6-843d-42df-bed8-32bb2c469d33
+status: experimental
+description: |
+    Hunt query for the CTI Hunt Loop Kit (playbook HL-0019). Successful Azure Resource Manager operations that
+    grant the Owner or User Access Administrator role, or delete a diagnostic setting (which stops control-plane
+    logs from being forwarded). Approved on-call grants and logging migrations are the expected benign matches.
+references:
+    - https://attack.mitre.org/techniques/T1098/003/
+    - https://attack.mitre.org/techniques/T1562/008/
+    - https://github.com/NexusSecurityAdvisors/cti-hunt-loop-kit/blob/main/playbooks/HL-0019-T1098.003-azure-activity-control-plane.md
+author: Dan Sorensen
+date: 2026-12-17
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098.003
+    - attack.defense-evasion
+    - attack.t1562.008
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    sel_owner:
+        OperationNameValue: 'Microsoft.Authorization/roleAssignments/write'
+        RoleDefinitionName:
+            - 'Owner'
+            - 'User Access Administrator'
+        ActivityStatusValue: 'Success'
+    sel_logs:
+        OperationNameValue: 'Microsoft.Insights/diagnosticSettings/delete'
+        ActivityStatusValue: 'Success'
+    condition: 1 of sel_*
+falsepositives:
+    - Approved on-call or platform group granted Owner under a change ticket
+    - Logging migrations that replace diagnostic settings
+level: high
