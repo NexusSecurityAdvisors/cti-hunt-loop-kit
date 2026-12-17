@@ -4,8 +4,8 @@
 |---|---|
 | Hypothesis ID | HL-0022 |
 | ATT&CK (Enterprise) | **T1219** Remote Access Software · **T1021.001** Remote Desktop Protocol · **T1570** Lateral Tool Transfer |
-| ATT&CK (ICS) | **T0822** External Remote Services · **T0886** Remote Services · **T0867** Lateral Tool Transfer (verify IDs against the current ICS matrix before citing) |
-| Tactic(s) | Command and Control, Lateral Movement, Initial Access (ICS) |
+| ATT&CK (ICS) | **T0822** External Remote Services (Initial Access) · **T0886** Remote Services (Initial Access, Lateral Movement) · **T0867** Lateral Tool Transfer (Lateral Movement). IDs and tactics checked against attack.mitre.org, 2026-12-17 |
+| Tactic(s) | Command and Control, Lateral Movement (Enterprise) · Initial Access, Lateral Movement (ICS) |
 | NIST CSF 2.0 | DE.CM, PR.AA |
 | Platforms | Windows jump host (Defender XDR, Sysmon EID 1, Security EID 4688); OT-adjacent HMI and engineering workstations are often unlogged, see section 3 |
 | Difficulty | Intermediate: a vendor session and an attacker's remote-access tool look almost identical on the wire. The change record and the tool's original filename separate them |
@@ -70,4 +70,4 @@ Exclude by **account + original filename + change ticket + target address**. Do 
 - Enforce application allowlisting on the jump host, so a remote-access binary has to be approved to run at all.
 - Block the jump host from reaching the internet for tool downloads. Tool transfer should go through the software repository only.
 - Record the OT logging gap in the risk register. Mapped to **NIST CSF 2.0 DE.CM** (continuous monitoring) and **PR.AA** (access control), it is a documented residual risk until the OT segment is logged.
-- Verify ICS ATT&CK IDs against the current matrix before using them in a client report.
+- Re-check the ICS technique IDs at each ATT&CK ICS release before using them in a client report.
