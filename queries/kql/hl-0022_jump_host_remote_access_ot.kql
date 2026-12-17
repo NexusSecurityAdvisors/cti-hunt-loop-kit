@@ -1,0 +1,22 @@
+// HL-0022 — Remote-access tool, tool transfer, or RDP from the OT jump host into OT-adjacent address space
+// (ATT&CK T1219, T1021.001, T1570)
+// Platform: Microsoft Defender XDR Advanced Hunting (DeviceProcessEvents) or Microsoft Sentinel
+// Playbook: playbooks/HL-0022-T1219-ot-jump-host-remote-access.md
+// Scope to the jump host list. Renamed binaries match on ProcessVersionInfoOriginalFileName, not FileName.
+let lookback = 14d;   // Lab dataset: set to 3650d
+let jumpHosts = dynamic(["JMP-ADM-01"]);
+let otRange = "10.20.";   // OT-adjacent address range; replace with your segment CIDR list
+let remoteTools = dynamic(["AnyDesk.exe", "TeamViewer.exe", "ScreenConnect.WindowsClient.exe"]);
+DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where DeviceName has_any (jumpHosts)
+| extend IsRemoteTool = ProcessVersionInfoOriginalFileName in~ (remoteTools)
+| extend IsOtRdp = FileName =~ "mstsc.exe" and ProcessCommandLine has otRange
+| extend IsToolTransfer = FileName =~ "curl.exe" and ProcessCommandLine has @"\ProgramData\" and ProcessCommandLine has " -o "
+| where IsRemoteTool or IsOtRdp or IsToolTransfer
+| extend Technique = case(IsToolTransfer, "T1570 tool transfer", IsOtRdp, "T1021.001 RDP into OT", "T1219 remote access tool")
+| summarize Hits = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp),
+            Samples = make_set(ProcessCommandLine, 5), Techniques = make_set(Technique, 3)
+    by DeviceName, AccountName, InitiatingProcessFileName
+// Off-hours and unapproved-tool hits first
+| order by Hits asc
