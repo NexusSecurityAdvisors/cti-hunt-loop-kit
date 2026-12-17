@@ -28,6 +28,7 @@ SOURCES = {  # (product, category, service) -> lab file
     ("windows", "process_creation", None): LAB / "sysmon" / "process_creation.jsonl",
     ("windows", "registry_set", None): LAB / "sysmon" / "registry_set.jsonl",
     ("windows", "dns_query", None): LAB / "sysmon" / "dns_query.jsonl",
+    ("windows", "file_event", None): LAB / "sysmon" / "file_create.jsonl",
     ("windows", None, "security"): LAB / "security" / "security.jsonl",
     ("linux", "process_creation", None): LAB / "linux" / "process_creation.jsonl",
     ("azure", None, "signinlogs"): LAB / "entra" / "signinlogs.jsonl",

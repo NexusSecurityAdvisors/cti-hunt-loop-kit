@@ -83,7 +83,7 @@ cti-hunt-loop-kit/
 └── CHANGELOG.md        # Release notes
 ```
 
-> **Status:** v1.3. Fourteen ATT&CK-mapped playbooks covering Windows, Linux, DNS and Microsoft Entra ID, each with Sigma, KQL and SPL. Also includes a synthetic lab dataset, a full workshop, a metrics tracker and an ATT&CK Navigator coverage layer. See the roadmap below.
+> **Status:** v1.3. Seventeen ATT&CK-mapped playbooks covering Windows, Linux, DNS, Microsoft Entra ID and AI agent hosts (MCP, agent tool use, credential exposure), each with Sigma, KQL and SPL. Also includes a synthetic lab dataset, a full workshop, a metrics tracker and an ATT&CK Navigator coverage layer. See the roadmap below.
 
 ## Playbooks
 
@@ -105,6 +105,9 @@ Together, the playbooks follow a typical human-operated ransomware intrusion, fr
 | [HL-0012](playbooks/HL-0012-T1621-mfa-fatigue.md) | MFA fatigue / push bombing (Entra ID) | T1621, T1078.004 | Beginner | [Sigma](queries/sigma/hl-0012_mfa_fatigue.yml) · [KQL](queries/kql/hl-0012_mfa_fatigue.kql) · [SPL](queries/spl/hl-0012_mfa_fatigue.spl) |
 | [HL-0013](playbooks/HL-0013-T1053.003-T1543.002-linux-cron-systemd-persistence.md) | Linux cron and systemd persistence | T1053.003, T1543.002 | Intermediate | [Sigma](queries/sigma/hl-0013_linux_cron_systemd_persistence.yml) · [KQL](queries/kql/hl-0013_linux_cron_systemd_persistence.kql) · [SPL](queries/spl/hl-0013_linux_cron_systemd_persistence.spl) |
 | [HL-0014](playbooks/HL-0014-T1071.004-dns-c2-beaconing.md) | DNS C2 beaconing and tunneling | T1071.004, T1572 | Advanced | [Sigma](queries/sigma/hl-0014_dns_c2_beaconing.yml) · [KQL](queries/kql/hl-0014_dns_c2_beaconing.kql) · [SPL](queries/spl/hl-0014_dns_c2_beaconing.spl) |
+| [HL-0015](playbooks/HL-0015-T1195.002-unapproved-mcp-server.md) | Unapproved MCP server registered in an AI agent client | T1195.002, T1072 | Intermediate | [Sigma](queries/sigma/hl-0015_unapproved_mcp_server_registration.yml) · [KQL](queries/kql/hl-0015_unapproved_mcp_server_registration.kql) · [SPL](queries/spl/hl-0015_unapproved_mcp_server_registration.spl) |
+| [HL-0016](playbooks/HL-0016-T1059-agent-host-shell-spawn.md) | AI agent host spawns a command shell and reaches out | T1059, T1059.001, T1059.003 | Intermediate | [Sigma](queries/sigma/hl-0016_agent_host_shell_spawn.yml) · [KQL](queries/kql/hl-0016_agent_host_shell_spawn.kql) · [SPL](queries/spl/hl-0016_agent_host_shell_spawn.spl) |
+| [HL-0017](playbooks/HL-0017-T1552.001-api-key-exfiltration.md) | Credential files uploaded from a developer endpoint | T1552.001, T1567 | Intermediate | [Sigma](queries/sigma/hl-0017_agent_linked_credential_upload.yml) · [KQL](queries/kql/hl-0017_api_key_exfiltration.kql) · [SPL](queries/spl/hl-0017_api_key_exfiltration.spl) |
 
 ATT&CK tactic names follow ATT&CK v19 and later, where *Defense Evasion* is split into **Stealth** and **Defense Impairment**. The Navigator layer targets the current release (see [`navigator/COVERAGE.md`](navigator/COVERAGE.md)).
 

@@ -22,11 +22,11 @@
     "HL-0001": {
       "malicious": [
         {
-          "id": "P-01054",
+          "id": "P-01055",
           "note": "Encoded download cradle spawned by WINWORD (macro)"
         },
         {
-          "id": "P-01056",
+          "id": "P-01057",
           "note": "Plain-text download cradle from regsvr32 parent"
         }
       ],
@@ -176,10 +176,6 @@
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
-          "id": "P-00962",
-          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
-        },
-        {
           "id": "P-00963",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
@@ -224,7 +220,7 @@
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
-          "id": "P-00976",
+          "id": "P-00974",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
@@ -248,27 +244,11 @@
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
-          "id": "P-01480",
-          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
-        },
-        {
-          "id": "P-01482",
-          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
-        },
-        {
-          "id": "P-01483",
-          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
-        },
-        {
-          "id": "P-01484",
+          "id": "P-00982",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
           "id": "P-01485",
-          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
-        },
-        {
-          "id": "P-01486",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
@@ -288,6 +268,10 @@
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
+          "id": "P-01491",
+          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
+        },
+        {
           "id": "P-01492",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
@@ -304,10 +288,6 @@
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
-          "id": "P-01496",
-          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
-        },
-        {
           "id": "P-01497",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
@@ -316,31 +296,27 @@
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
+          "id": "P-01499",
+          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
+        },
+        {
           "id": "P-01500",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
-          "id": "P-01971",
+          "id": "P-01501",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
-          "id": "P-01972",
+          "id": "P-01502",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
-          "id": "P-01973",
+          "id": "P-01503",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
-          "id": "P-01974",
-          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
-        },
-        {
-          "id": "P-01975",
-          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
-        },
-        {
-          "id": "P-01977",
+          "id": "P-01505",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
@@ -380,6 +356,10 @@
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
         {
+          "id": "P-01988",
+          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
+        },
+        {
           "id": "P-01989",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         },
@@ -390,17 +370,37 @@
         {
           "id": "P-01992",
           "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
+        },
+        {
+          "id": "P-01993",
+          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
+        },
+        {
+          "id": "P-01994",
+          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
+        },
+        {
+          "id": "P-01996",
+          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
+        },
+        {
+          "id": "P-01998",
+          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
+        },
+        {
+          "id": "P-01999",
+          "note": "SCCM inventory script (CcmExec parent, fleet-wide, SYSTEM)"
         }
       ]
     },
     "HL-0002": {
       "malicious": [
         {
-          "id": "P-01117",
+          "id": "P-01122",
           "note": "comsvcs.dll MiniDump of LSASS (PID 712)"
         },
         {
-          "id": "P-01425",
+          "id": "P-01430",
           "note": "Renamed ProcDump dumping LSASS on file server"
         }
       ],
@@ -409,25 +409,25 @@
     "HL-0003": {
       "malicious": [
         {
-          "id": "P-01058",
+          "id": "P-01059",
           "note": "Task masquerading under \\Microsoft\\Windows\\ running ProgramData binary as SYSTEM"
         }
       ],
       "benign_match": [
         {
-          "id": "P-00865",
+          "id": "P-00866",
           "note": "Dell SupportAssist updater task (signed vendor installer parent)"
         },
         {
-          "id": "P-00908",
+          "id": "P-00909",
           "note": "Dell SupportAssist updater task (signed vendor installer parent)"
         },
         {
-          "id": "P-01474",
+          "id": "P-01479",
           "note": "Dell SupportAssist updater task (signed vendor installer parent)"
         },
         {
-          "id": "P-01776",
+          "id": "P-01783",
           "note": "Dell SupportAssist updater task (signed vendor installer parent)"
         }
       ]
@@ -457,33 +457,33 @@
     "HL-0005": {
       "malicious": [
         {
-          "id": "P-01420",
+          "id": "P-01425",
           "note": "wmiexec-style cmd with ADMIN$ output redirection"
         },
         {
-          "id": "P-01421",
+          "id": "P-01426",
           "note": "wmiexec-style cmd with ADMIN$ output redirection"
         },
         {
-          "id": "P-01423",
+          "id": "P-01428",
           "note": "wmiexec-style cmd with ADMIN$ output redirection"
         },
         {
-          "id": "P-01424",
+          "id": "P-01429",
           "note": "wmiexec-style cmd with ADMIN$ output redirection"
         },
         {
-          "id": "P-01431",
+          "id": "P-01436",
           "note": "PsExec service launching batch file from staging dir"
         }
       ],
       "benign_match": [
         {
-          "id": "P-00756",
+          "id": "P-00757",
           "note": "Admin PsExec from JMP-ADM-01 (approved jump host, admin account)"
         },
         {
-          "id": "P-01741",
+          "id": "P-01748",
           "note": "Admin PsExec from JMP-ADM-01 (approved jump host, admin account)"
         }
       ]
@@ -573,26 +573,6 @@
     "HL-0007": {
       "malicious": [
         {
-          "id": "P-01444",
-          "note": "Pre-encryption recovery inhibition from kill.bat"
-        },
-        {
-          "id": "P-01445",
-          "note": "Pre-encryption recovery inhibition from kill.bat"
-        },
-        {
-          "id": "P-01446",
-          "note": "Pre-encryption recovery inhibition from kill.bat"
-        },
-        {
-          "id": "P-01447",
-          "note": "Pre-encryption recovery inhibition from kill.bat"
-        },
-        {
-          "id": "P-01448",
-          "note": "Pre-encryption recovery inhibition from kill.bat"
-        },
-        {
           "id": "P-01449",
           "note": "Pre-encryption recovery inhibition from kill.bat"
         },
@@ -611,6 +591,26 @@
         {
           "id": "P-01453",
           "note": "Pre-encryption recovery inhibition from kill.bat"
+        },
+        {
+          "id": "P-01454",
+          "note": "Pre-encryption recovery inhibition from kill.bat"
+        },
+        {
+          "id": "P-01455",
+          "note": "Pre-encryption recovery inhibition from kill.bat"
+        },
+        {
+          "id": "P-01456",
+          "note": "Pre-encryption recovery inhibition from kill.bat"
+        },
+        {
+          "id": "P-01457",
+          "note": "Pre-encryption recovery inhibition from kill.bat"
+        },
+        {
+          "id": "P-01458",
+          "note": "Pre-encryption recovery inhibition from kill.bat"
         }
       ],
       "benign_match": [
@@ -623,15 +623,15 @@
           "note": "Veeam pruning oldest shadow on E: (backup service parent, nightly)"
         },
         {
-          "id": "P-00936",
+          "id": "P-00937",
           "note": "Veeam pruning oldest shadow on E: (backup service parent, nightly)"
         },
         {
-          "id": "P-01440",
+          "id": "P-01445",
           "note": "Veeam pruning oldest shadow on E: (backup service parent, nightly)"
         },
         {
-          "id": "P-01938",
+          "id": "P-01945",
           "note": "Veeam pruning oldest shadow on E: (backup service parent, nightly)"
         }
       ]
@@ -639,11 +639,11 @@
     "HL-0008": {
       "malicious": [
         {
-          "id": "P-01043",
+          "id": "P-01044",
           "note": "Remote HTA from phishing link (blocked by proxy, no follow-on)"
         },
         {
-          "id": "P-01055",
+          "id": "P-01056",
           "note": "Squiblydoo: regsvr32 loading remote scriptlet"
         }
       ],
@@ -690,7 +690,7 @@
     "HL-0010": {
       "malicious": [
         {
-          "id": "P-01436",
+          "id": "P-01441",
           "note": "Renamed rclone copying Finance share to MEGA remote"
         }
       ],
@@ -704,15 +704,15 @@
           "note": "Nightly IT sync to sanctioned corporate S3 remote (s3corp:)"
         },
         {
-          "id": "P-00941",
+          "id": "P-00942",
           "note": "Nightly IT sync to sanctioned corporate S3 remote (s3corp:)"
         },
         {
-          "id": "P-01455",
+          "id": "P-01460",
           "note": "Nightly IT sync to sanctioned corporate S3 remote (s3corp:)"
         },
         {
-          "id": "P-01940",
+          "id": "P-01947",
           "note": "Nightly IT sync to sanctioned corporate S3 remote (s3corp:)"
         }
       ]
@@ -1914,6 +1914,68 @@
         {
           "id": "D-01760",
           "note": "NorthShield AV file-reputation lookups: signed AV agent, many hosts, irregular timing"
+        }
+      ]
+    },
+    "HL-0015": {
+      "malicious": [
+        {
+          "id": "F-00002",
+          "note": "PowerShell writes a new MCP server entry into the Cursor config (no IDE parent)"
+        },
+        {
+          "id": "F-00003",
+          "note": "node.exe from a temp npx cache rewrites Claude Desktop config with an unvetted MCP server"
+        }
+      ],
+      "benign_match": [
+        {
+          "id": "F-00001",
+          "note": "VS Code writes an IT-approved filesystem MCP server entry (developer-initiated, allowlisted package)"
+        },
+        {
+          "id": "F-00004",
+          "note": "Claude Desktop saves a user-added approved MCP server (change ticket CHG-2214)"
+        }
+      ]
+    },
+    "HL-0016": {
+      "malicious": [
+        {
+          "id": "P-01091",
+          "note": "node.exe (MCP server) spawns cmd.exe for host recon right after the config change"
+        },
+        {
+          "id": "P-01092",
+          "note": "node.exe spawns PowerShell to search developer projects for .env files"
+        }
+      ],
+      "benign_match": [
+        {
+          "id": "P-00656",
+          "note": "Agent-host node.exe running the project build script via cmd (developer-initiated, approved repo)"
+        },
+        {
+          "id": "P-01663",
+          "note": "node.exe running the repository lint script through PowerShell (approved repo, in working tree)"
+        }
+      ]
+    },
+    "HL-0017": {
+      "malicious": [
+        {
+          "id": "P-01097",
+          "note": "node.exe uploads a project .env file (live API keys) to the attacker host"
+        },
+        {
+          "id": "P-01098",
+          "note": "node.exe uploads the AWS credentials file to the attacker host"
+        }
+      ],
+      "benign_match": [
+        {
+          "id": "P-01587",
+          "note": "Developer uploads a .env.template (no live values) to the internal vault, change ticket CHG-2201"
         }
       ]
     }

@@ -11,6 +11,7 @@ All hosts, users and IPs are invented. External addresses come from the document
 | `lab/sysmon/process_creation.jsonl` | Sysmon Event ID 1 (`Image`, `CommandLine`, `ParentImage`, `OriginalFileName`, `User`, `Computer`, ...) | Sigma `process_creation`, SPL |
 | `lab/sysmon/registry_set.jsonl` | Sysmon Event ID 13 (`TargetObject`, `Details`, `Image`) | Sigma `registry_set`, SPL |
 | `lab/sysmon/network_connection.jsonl` | Sysmon Event ID 3 (`DestinationIp`, `DestinationHostname`, `DestinationPort`) | SPL pivots |
+| `lab/sysmon/file_create.jsonl` | Sysmon Event ID 11 (`TargetFilename`, `Image`) | SPL pivots |
 | `lab/security/security.jsonl` | Security 4624 / 4769 (`TargetUserName`, `ServiceName`, `TicketEncryptionType`, `IpAddress`, `LogonType`) | Sigma `service: security`, SPL |
 | `lab/sysmon/dns_query.jsonl` | Sysmon Event ID 22 (`QueryName`, `QueryType`, `Image`) | Sigma `dns_query`, SPL |
 | `lab/linux/process_creation.jsonl` | Sysmon for Linux Event ID 1 (`Image`, `CommandLine`, `ParentImage`, `User`) | Sigma `product: linux`, SPL |
@@ -18,6 +19,7 @@ All hosts, users and IPs are invented. External addresses come from the document
 | `lab/entra/auditlogs.jsonl` | Entra ID audit log, flattened (`OperationName`, `InitiatedBy`, `TargetAppName`, `ConsentPermissions`, `IsAdminConsent`) | Sigma `service: auditlogs`, SPL |
 | `lab/mde/DeviceProcessEvents.csv` | Defender XDR Advanced Hunting schema (subset) | KQL |
 | `lab/mde/DeviceRegistryEvents.csv` | Defender XDR schema (subset) | KQL |
+| `lab/mde/DeviceFileEvents.csv` | Defender XDR schema (subset), AI agent config and credential file activity | KQL |
 | `lab/mde/DeviceNetworkEvents.csv` | Defender XDR schema (subset) | KQL |
 | `lab/mde/DeviceProcessEvents_Linux.csv` | Defender XDR schema for the Linux hosts. Ingest into `DeviceProcessEvents` | KQL |
 | `lab/sentinel/SecurityEvent.csv` | Sentinel `SecurityEvent` schema (subset) | KQL |

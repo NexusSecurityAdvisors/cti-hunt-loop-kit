@@ -1,0 +1,5 @@
+Timestamp,DeviceName,ActionType,FolderPath,FileName,InitiatingProcessFileName,InitiatingProcessFolderPath,InitiatingProcessAccountName,ReportId
+2026-10-06T09:30:00.000Z,WS-ENG-05.lab.example,FileCreated,C:\Users\user04\.vscode,mcp.json,Code.exe,C:\Program Files\Microsoft VS Code\Code.exe,user04,F-00001
+2026-10-07T10:12:00.000Z,WS-ENG-03.lab.example,FileCreated,C:\Users\user02\.cursor,mcp.json,powershell.exe,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,user02,F-00002
+2026-10-07T10:14:00.000Z,WS-ENG-03.lab.example,FileCreated,C:\Users\user02\AppData\Roaming\Claude,claude_desktop_config.json,node.exe,C:\Program Files\nodejs\node.exe,user02,F-00003
+2026-10-08T15:05:00.000Z,WS-ENG-05.lab.example,FileCreated,C:\Users\user04\AppData\Roaming\Claude,claude_desktop_config.json,claude.exe,C:\Users\user04\AppData\Local\AnthropicClaude\claude.exe,user04,F-00004
