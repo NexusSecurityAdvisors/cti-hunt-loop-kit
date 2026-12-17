@@ -1,0 +1,19 @@
+``` HL-0022 - Remote-access tool, tool transfer, or RDP from the OT jump host into OT-adjacent space (ATT&CK T1219, T1021.001, T1570) ```
+``` Platform: Splunk. Source: Sysmon EventCode 1 (Splunk Add-on for Microsoft Sysmon) ```
+``` Playbook: playbooks/HL-0022-T1219-ot-jump-host-remote-access.md ```
+index=windows EventCode=1 earliest=-14d
+``` Lab dataset: use earliest=0 ```
+| eval proc=lower(coalesce(Image, NewProcessName)),
+       orig=coalesce(OriginalFileName, Original_File_Name),
+       cmd=coalesce(CommandLine, Process_Command_Line),
+       acct=coalesce(User, Account_Name),
+       dest=coalesce(Computer, ComputerName, host)
+| where dest IN ("JMP-ADM-01", "JMP-ADM-01.lab.example")
+| eval remote_tool=if(orig IN ("AnyDesk.exe", "TeamViewer.exe", "ScreenConnect.WindowsClient.exe"), 1, 0),
+       ot_rdp=if(match(proc, "[\\\\/]mstsc\.exe$") AND match(cmd, "/v:10\.20\."), 1, 0),
+       xfer=if(match(proc, "[\\\\/]curl\.exe$") AND match(cmd, "\\\\ProgramData\\\\") AND match(cmd, " -o "), 1, 0)
+| where remote_tool=1 OR ot_rdp=1 OR xfer=1
+| eval technique=case(xfer=1, "T1570 tool transfer", ot_rdp=1, "T1021.001 RDP into OT", remote_tool=1, "T1219 remote access tool")
+| stats count AS hits, min(_time) AS first_seen, max(_time) AS last_seen, values(cmd) AS samples, values(technique) AS techniques BY dest, acct, proc
+| convert ctime(first_seen) ctime(last_seen)
+| sort hits

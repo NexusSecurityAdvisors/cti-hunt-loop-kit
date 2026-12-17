@@ -19,6 +19,14 @@ Python path: load the CSVs with pandas and express steps 1 to 4 as filters. Reco
 2. Look for sessions from accounts not on the approved list, or from countries other than the vendor's allowed country.
 3. Note the earliest session in the file. Compare it with your preflight result from M3.
 
+## Stretch: OT jump host (HL-0022)
+
+Run [HL-0022](../../../playbooks/HL-0022-T1219-ot-jump-host-remote-access.md) against the Sysmon process events for `JMP-ADM-01` (`data/lab/sysmon/process_creation.jsonl`). Work out:
+
+1. Which remote-access tool runs under a name that doesn't match its original filename?
+2. Which RDP session reaches the OT-adjacent HMI outside the approved maintenance window? Which change ticket, if any, covers the in-window session?
+3. What the jump host does *not* show: write down the data gap for the OT side, and what it means for the hunt outcome.
+
 ## Record
 
 For each hypothesis, add a row to the outcome log: preflight result, outcome, scope, time window, confidence in ICD 203 terms, evidence summary, and follow-on.
