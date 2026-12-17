@@ -82,6 +82,8 @@ jobs:
 
       - name: Bibliography is up to date
         run: python tools/build_references.py --check
+      - name: NIST CSF 2.0 tags are valid and the map is current
+        run: python tools/build_csf_map.py --check
 
       - name: Flag sources older than 4 years (warning only)
         run: python tools/build_references.py --stale
