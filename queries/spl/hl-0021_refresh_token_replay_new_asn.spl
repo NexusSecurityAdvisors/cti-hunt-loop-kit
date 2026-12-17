@@ -1,0 +1,43 @@
+``` HL-0021 - Refresh-token replay: non-interactive sign-ins from an ASN new to the user, then a mailbox rule (ATT&CK T1550.001, T1078.004) ```
+``` Platform: Splunk. Sources: Entra ID sign-ins (Splunk Add-on for Microsoft Cloud Services, sourcetype azure:aad:signin) and Microsoft 365 audit (sourcetype o365:management:activity) ```
+``` Playbook: playbooks/HL-0021-T1550.001-refresh-token-replay-new-asn.md ```
+``` ASN enrichment: lookup definition asn_lookup on data/lab/reference/asn_lookup.csv (match_type CIDR(network)); replace with your ASN source ```
+``` Lab dataset: upload data/lab/entra/signinlogs.jsonl to index=azure (sourcetype _json) and data/lab/m365/exchange.jsonl to index=m365; use earliest=0 ```
+index=azure sourcetype="azure:aad:signin" earliest=-14d
+| eval user=lower(coalesce(UserPrincipalName, 'properties.userPrincipalName')),
+       rc=tostring(coalesce(ResultType, 'properties.status.errorCode')),
+       src_ip=coalesce(IPAddress, 'properties.ipAddress'),
+       interactive=if(lower(tostring(coalesce(IsInteractive, 'properties.isInteractive')))="true", 1, 0),
+       app=coalesce(AppDisplayName, 'properties.appDisplayName')
+| where rc="0"
+| lookup asn_lookup network AS src_ip OUTPUT ASN ASNOrg ASNCategory
+| eval asn_key=user."::".tostring(ASN)
+``` Baseline: keys (user::ASN) the user has signed in with interactively in the window ```
+| eventstats values(eval(if(interactive=1, asn_key, null()))) AS known_keys BY user
+| eval new_asn=if(interactive=0 AND (isnull(known_keys) OR mvfind(known_keys, "^".asn_key."$")<0), 1, 0)
+| eval replay=if(interactive=0 AND (new_asn=1 OR ASNCategory="hosting" OR ASNCategory="anonymizer"), 1, 0),
+       replay_time=if(interactive=0 AND (new_asn=1 OR ASNCategory="hosting" OR ASNCategory="anonymizer"), _time, null()),
+       rule_time=null()
+``` Mailbox rules that forward, redirect or delete mail, added to the same timeline ```
+| append [
+    search index=m365 sourcetype="o365:management:activity" earliest=-14d
+        Operation IN ("New-InboxRule", "Set-InboxRule")
+        (Parameters="*ForwardTo*" OR Parameters="*ForwardAsAttachmentTo*" OR Parameters="*RedirectTo*" OR Parameters="*DeleteMessage*")
+    | eval user=lower(UserId), rule_time=_time, replay=0, interactive=0
+    | fields user _time rule_time replay interactive ]
+| sort 0 user _time
+| streamstats current=t last(replay_time) AS last_replay BY user
+| eval rule_after_replay=if(isnotnull(rule_time) AND isnotnull(last_replay) AND rule_time-last_replay>=0 AND rule_time-last_replay<=7200, 1, 0)
+| stats sum(replay) AS replays min(replay_time) AS first_replay max(replay_time) AS last_replay_time
+        values(eval(if(replay=1, src_ip, null()))) AS replay_ips
+        values(eval(if(replay=1, ASN, null()))) AS asns
+        values(eval(if(replay=1, ASNOrg, null()))) AS asn_orgs
+        values(eval(if(replay=1, ASNCategory, null()))) AS asn_categories
+        values(eval(if(replay=1, app, null()))) AS apps
+        sum(rule_after_replay) AS rules_after_replay
+        BY user
+| where replays>0
+| convert ctime(first_replay) ctime(last_replay_time)
+| eval risk_score=if(rules_after_replay>0, 1, 0) + if(mvfind(asn_categories, "anonymizer")>=0, 1, 0) + if(mvfind(asn_categories, "hosting")>=0, 1, 0)
+``` Replay followed by a mailbox rule first; vendor refreshes from their own hosting sort below (triage, do not auto-close) ```
+| sort 0 -rules_after_replay -risk_score -replays

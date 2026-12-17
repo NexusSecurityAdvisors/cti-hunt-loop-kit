@@ -1,0 +1,35 @@
+title: HL-0021 Non-Interactive Sign-In With Refresh Token From Hosting or Anonymizer ASN
+id: 9a4f2c61-3e7d-4b8a-9d15-6f0c2a8e7b43
+status: experimental
+description: |
+    Hunt query for the CTI Hunt Loop Kit (playbook HL-0021). Successful non-interactive Entra ID sign-ins, which is
+    what a refresh token replay looks like in the sign-in log, where the source ASN is a hosting provider or an
+    anonymizing VPN. The lab sign-in export carries ASN fields from a synthetic enrichment table. The KQL and SPL
+    hunts add the step this rule cannot express: the ASN must be new for that user in the lookback window, and the
+    replay should be followed by a mailbox rule (HL-0020).
+references:
+    - https://attack.mitre.org/techniques/T1550/001/
+    - https://attack.mitre.org/techniques/T1078/004/
+    - https://github.com/NexusSecurityAdvisors/cti-hunt-loop-kit/blob/main/playbooks/HL-0021-T1550.001-refresh-token-replay-new-asn.md
+author: Dan Sorensen
+date: 2026-12-17
+tags:
+    - attack.lateral-movement
+    - attack.persistence
+    - attack.t1550.001
+    - attack.t1078.004
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    selection:
+        IsInteractive: false
+        ResultType: 0
+        ASNCategory:
+            - hosting
+            - anonymizer
+    condition: selection
+falsepositives:
+    - Vendor backup, sync or security SaaS that refreshes a consented grant from its own hosted egress
+    - Developer tooling or CI that signs in from a cloud runner
+level: high

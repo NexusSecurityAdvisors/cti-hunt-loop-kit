@@ -19,7 +19,8 @@ All hosts, users and IPs are invented. External addresses come from the document
 | `lab/security/security.jsonl` | Security 4624 / 4769 (`TargetUserName`, `ServiceName`, `TicketEncryptionType`, `IpAddress`, `LogonType`) | Sigma `service: security`, SPL |
 | `lab/sysmon/dns_query.jsonl` | Sysmon Event ID 22 (`QueryName`, `QueryType`, `Image`) | Sigma `dns_query`, SPL |
 | `lab/linux/process_creation.jsonl` | Sysmon for Linux Event ID 1 (`Image`, `CommandLine`, `ParentImage`, `User`) | Sigma `product: linux`, SPL |
-| `lab/entra/signinlogs.jsonl` | Entra ID sign-ins, flattened (`UserPrincipalName`, `IPAddress`, `ResultType`, `AuthenticationDetail`) | Sigma `service: signinlogs`, SPL |
+| `lab/entra/signinlogs.jsonl` | Entra ID sign-ins, flattened (`UserPrincipalName`, `IPAddress`, `ResultType`, `AuthenticationDetail`, `IsInteractive`) with synthetic ASN fields (`ASN`, `ASNOrg`, `ASNCategory`) | Sigma `service: signinlogs`, SPL |
+| `lab/reference/asn_lookup.csv` | Synthetic ASN enrichment table (CIDR `network`, `ASN`, `ASNOrg`, `ASNCategory`); not a real routing feed | SPL lookup definition for HL-0021 |
 | `lab/entra/auditlogs.jsonl` | Entra ID audit log, flattened (`OperationName`, `InitiatedBy`, `TargetAppName`, `ConsentPermissions`, `IsAdminConsent`) | Sigma `service: auditlogs`, SPL |
 | `lab/mde/DeviceProcessEvents.csv` | Defender XDR Advanced Hunting schema (subset) | KQL |
 | `lab/mde/DeviceRegistryEvents.csv` | Defender XDR schema (subset) | KQL |

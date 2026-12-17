@@ -1,0 +1,5 @@
+network,ASN,ASNOrg,ASNCategory
+198.51.100.10/32,64500,Lab Office ISP,isp
+198.51.100.60/32,64997,Northwind Backup vendor cloud,hosting
+192.0.2.150/32,64998,Lab Cloud Hosting Co,hosting
+203.0.113.99/32,64999,Lab VPN Provider,anonymizer
