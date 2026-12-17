@@ -17,7 +17,7 @@ Open the interactive view in the [ATT&CK Navigator](https://mitre-attack.github.
 | Stealth | HL-0001, HL-0002, HL-0008, HL-0009 |
 | Defense Impairment | HL-0004 |
 | Credential Access | HL-0002, HL-0006, HL-0011, HL-0012, HL-0017 |
-| Lateral Movement | HL-0005, HL-0009, HL-0011, HL-0021, HL-0022 |
+| Lateral Movement | HL-0005, HL-0009, HL-0011, HL-0020, HL-0021, HL-0022 |
 | Collection | HL-0020 |
 | Command and Control | HL-0001, HL-0014, HL-0022 |
 | Exfiltration | HL-0010, HL-0017 |
