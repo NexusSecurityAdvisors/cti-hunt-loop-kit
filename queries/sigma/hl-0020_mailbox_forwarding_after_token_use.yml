@@ -15,7 +15,7 @@ date: 2026-12-17
 tags:
     - attack.collection
     - attack.t1114.003
-    - attack.defense-evasion
+    - attack.lateral-movement
     - attack.t1550.001
 logsource:
     product: m365
