@@ -26,16 +26,17 @@ Category names follow NIST CSWP 29, *The NIST Cybersecurity Framework (CSF) 2.0*
 | [HL-0018](../playbooks/HL-0018-T1078.004-aws-cloudtrail-control-plane.md) | PR.AA (Identity Management, Authentication, and Access Control), DE.CM (Continuous Monitoring) |
 | [HL-0019](../playbooks/HL-0019-T1098.003-azure-activity-control-plane.md) | PR.AA (Identity Management, Authentication, and Access Control), DE.CM (Continuous Monitoring) |
 | [HL-0020](../playbooks/HL-0020-T1114.003-saas-token-mailbox-abuse.md) | DE.AE (Adverse Event Analysis), PR.AA (Identity Management, Authentication, and Access Control) |
+| [HL-0022](../playbooks/HL-0022-T1219-ot-jump-host-remote-access.md) | DE.CM (Continuous Monitoring), PR.AA (Identity Management, Authentication, and Access Control) |
 
 ## Categories used
 
 | Category | Name | Playbooks |
 |---|---|---|
 | DE.AE | Adverse Event Analysis | HL-0001, HL-0005, HL-0011, HL-0012, HL-0014, HL-0020 |
-| DE.CM | Continuous Monitoring | HL-0001, HL-0002, HL-0003, HL-0004, HL-0005, HL-0006, HL-0008, HL-0009, HL-0010, HL-0013, HL-0014, HL-0016, HL-0017, HL-0018, HL-0019 |
+| DE.CM | Continuous Monitoring | HL-0001, HL-0002, HL-0003, HL-0004, HL-0005, HL-0006, HL-0008, HL-0009, HL-0010, HL-0013, HL-0014, HL-0016, HL-0017, HL-0018, HL-0019, HL-0022 |
 | GV.SC | Cybersecurity Supply Chain Risk Management | HL-0015 |
 | ID.AM | Asset Management | HL-0015 |
-| PR.AA | Identity Management, Authentication, and Access Control | HL-0002, HL-0006, HL-0009, HL-0011, HL-0012, HL-0018, HL-0019, HL-0020 |
+| PR.AA | Identity Management, Authentication, and Access Control | HL-0002, HL-0006, HL-0009, HL-0011, HL-0012, HL-0018, HL-0019, HL-0020, HL-0022 |
 | PR.DS | Data Security | HL-0007, HL-0010, HL-0017 |
 | PR.PS | Platform Security | HL-0003, HL-0004, HL-0008, HL-0013, HL-0016 |
 | RC.RP | Incident Recovery Plan Execution | HL-0007 |

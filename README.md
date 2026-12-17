@@ -83,7 +83,7 @@ cti-hunt-loop-kit/
 └── CHANGELOG.md        # Release notes
 ```
 
-> **Status:** v1.3. Twenty ATT&CK-mapped playbooks covering Windows, Linux, DNS, Microsoft Entra ID, AWS, Azure, Microsoft 365 and AI agent hosts (MCP, agent tool use, credential exposure), each with Sigma, KQL and SPL. Also includes a synthetic lab dataset, a full workshop, a metrics tracker and an ATT&CK Navigator coverage layer. See the roadmap below.
+> **Status:** v1.6. Twenty-one ATT&CK-mapped playbooks covering Windows, Linux, DNS, Microsoft Entra ID, AWS, Azure, Microsoft 365, AI agent hosts and the OT jump host (MCP, agent tool use, credential exposure), each with Sigma, KQL and SPL. Also includes a synthetic lab dataset, a full workshop, a metrics tracker and an ATT&CK Navigator coverage layer. See the roadmap below.
 
 ## Playbooks
 
@@ -111,6 +111,7 @@ Together, the playbooks follow a typical human-operated ransomware intrusion, fr
 | [HL-0018](playbooks/HL-0018-T1078.004-aws-cloudtrail-control-plane.md) | AWS console access without MFA, access keys minted, CloudTrail stopped | T1078.004, T1562.008, T1098.001 | Intermediate | [Sigma](queries/sigma/hl-0018_aws_cloudtrail_control_plane.yml) · [KQL](queries/kql/hl-0018_aws_cloudtrail_control_plane.kql) · [SPL](queries/spl/hl-0018_aws_cloudtrail_control_plane.spl) |
 | [HL-0019](playbooks/HL-0019-T1098.003-azure-activity-control-plane.md) | Azure Owner granted and diagnostic settings removed | T1098.003, T1562.008 | Intermediate | [Sigma](queries/sigma/hl-0019_azure_activity_control_plane.yml) · [KQL](queries/kql/hl-0019_azure_activity_control_plane.kql) · [SPL](queries/spl/hl-0019_azure_activity_control_plane.spl) |
 | [HL-0020](playbooks/HL-0020-T1114.003-saas-token-mailbox-abuse.md) | Mailbox forwarding and deletion rules after token use | T1114.003, T1550.001 | Intermediate | [Sigma](queries/sigma/hl-0020_mailbox_forwarding_after_token_use.yml) · [KQL](queries/kql/hl-0020_mailbox_forwarding_after_token_use.kql) · [SPL](queries/spl/hl-0020_mailbox_forwarding_after_token_use.spl) |
+| [HL-0022](playbooks/HL-0022-T1219-ot-jump-host-remote-access.md) | Remote-access tool or RDP from the OT jump host into OT-adjacent space | T1219, T1021.001, T1570 | Intermediate | [Sigma](queries/sigma/hl-0022_jump_host_remote_access_ot.yml) · [KQL](queries/kql/hl-0022_jump_host_remote_access_ot.kql) · [SPL](queries/spl/hl-0022_jump_host_remote_access_ot.spl) |
 
 ATT&CK tactic names follow ATT&CK v19 and later, where *Defense Evasion* is split into **Stealth** and **Defense Impairment**. The Navigator layer targets the current release (see [`navigator/COVERAGE.md`](navigator/COVERAGE.md)).
 
