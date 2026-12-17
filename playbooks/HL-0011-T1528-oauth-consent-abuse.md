@@ -5,6 +5,7 @@
 | Hypothesis ID | HL-0011 |
 | ATT&CK | **T1528** Steal Application Access Token · related: **T1550.001** Use Alternate Authentication Material: Application Access Token |
 | Tactic(s) | Credential Access, Lateral Movement |
+| NIST CSF 2.0 | PR.AA, DE.AE |
 | Platforms | Microsoft Entra ID / Microsoft 365 |
 | Difficulty | Intermediate — needs Entra audit and sign-in logs and an understanding of delegated vs. application permissions |
 | Queries | [Sigma](../queries/sigma/hl-0011_oauth_consent_abuse.yml) · [KQL](../queries/kql/hl-0011_oauth_consent_abuse.kql) · [SPL](../queries/spl/hl-0011_oauth_consent_abuse.spl) |

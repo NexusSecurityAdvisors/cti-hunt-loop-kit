@@ -7,6 +7,7 @@
 | ATLAS | **AML.T0053** AI Agent Tool Invocation (verify against current ATLAS release) · **AML.T0086** Exfiltration via AI Agent Tool Invocation |
 | OWASP LLM Top 10 | **LLM06** Excessive Agency · **LLM05** Improper Output Handling |
 | Tactic(s) | Execution, Discovery, Exfiltration |
+| NIST CSF 2.0 | DE.CM, PR.PS |
 | Platforms | Windows endpoints with Claude Desktop, Cursor, VS Code or Node-based MCP servers (Defender XDR, Sysmon EID 1, Security EID 4688) |
 | Difficulty | Intermediate — developer tooling creates real noise; the value comes from parent-child context and the egress pivot |
 | Queries | [Sigma](../queries/sigma/hl-0016_agent_host_shell_spawn.yml) · [KQL](../queries/kql/hl-0016_agent_host_shell_spawn.kql) · [SPL](../queries/spl/hl-0016_agent_host_shell_spawn.spl) |

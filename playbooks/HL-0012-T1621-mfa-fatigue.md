@@ -5,6 +5,7 @@
 | Hypothesis ID | HL-0012 |
 | ATT&CK | **T1621** Multi-Factor Authentication Request Generation · related: **T1078.004** Valid Accounts: Cloud Accounts |
 | Tactic(s) | Credential Access, Initial Access |
+| NIST CSF 2.0 | PR.AA, DE.AE |
 | Platforms | Microsoft Entra ID / Microsoft 365 |
 | Difficulty | Beginner — one table, one error code, one join |
 | Queries | [Sigma](../queries/sigma/hl-0012_mfa_fatigue.yml) · [KQL](../queries/kql/hl-0012_mfa_fatigue.kql) · [SPL](../queries/spl/hl-0012_mfa_fatigue.spl) |
