@@ -513,9 +513,9 @@ pysigma==2.4.0 \
     #   pysigma-backend-splunk
     #   pysigma-backend-sqlite
     #   sigma-cli
-pysigma-backend-splunk==3.1.0 \
-    --hash=sha256:781734abfb97bab18904b41db92d02d82498a1d388ebdb1b61ee42e1c2f8c773 \
-    --hash=sha256:bf9937b0b6b9e36398655e862a6f31ce43f3684a0648318c93309ce68ab196c1
+pysigma-backend-splunk==3.2.0 \
+    --hash=sha256:821f5d9f0679cc71a4cfbfcd3574256e21a567510c88c7c645e0fe74f6f34b8e \
+    --hash=sha256:e5e3f648d38a6f3d680b9e26a1ed0b830bdaad66716f32e497cad99994f2756c
     # via -r requirements.in
 pysigma-backend-sqlite==2.3.0 \
     --hash=sha256:5bb080f023480fd7fd544649031bb7e8b89380d02ffc6f090b3f16605592b21c \
@@ -602,9 +602,9 @@ requests==2.34.2 \
     --hash=sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0 \
     --hash=sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed
     # via pysigma
-sigma-cli==4.1.2 \
-    --hash=sha256:141d79a0814b5744e1794c350e2bb06111ff95b5e5109ab4b18e8c40a2b85bf9 \
-    --hash=sha256:65a4047ab259adeb7d8ca90388e31694521834b3dfc19ef199679c1583cab013
+sigma-cli==4.2.0 \
+    --hash=sha256:8b01ffa6c8e194d264098eb71d844cd8f99881f0e0637b0beb372eab71e959b8 \
+    --hash=sha256:da9113177c9cced45c7bc02de5d2175c9550372d249ff2e363848c1219d451f4
     # via -r requirements.in
 types-pyyaml==6.0.12.20261122 \
     --hash=sha256:689fbbe883b60471166dede9dba6ac0dbdbcf0ea98062d7ec195430f5bbdb009 \
