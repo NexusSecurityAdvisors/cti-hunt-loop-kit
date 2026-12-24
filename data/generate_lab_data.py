@@ -5,7 +5,7 @@ CTI Hunt Loop Kit - synthetic lab dataset generator.
 Builds a small, fully synthetic Windows telemetry set for the fictional organisation
 "Northwind Labs" (domain LAB.EXAMPLE) covering five days of normal activity plus one
 ransomware intrusion ("Operation Quiet Ledger") that touches every hunt playbook HL-0001
-to HL-0010. Benign look-alikes are planted on purpose so hunters practise triage.
+to HL-0022. Benign look-alikes are planted on purpose so hunters practise triage.
 
 Output (written next to this script, under ./lab):
   sysmon/process_creation.jsonl   Sysmon EID 1   (Sigma process_creation / SPL)
@@ -578,7 +578,7 @@ def mbx(t, op, user, ip, params, tags=()):
 # AWS: console login without MFA, access key minted, and trail stopped by the attacker session
 aws(ts(1, 23, 58), "jmiller-admin", "ConsoleLogin", ATTACKER_IP, mfa="No", source="signin.amazonaws.com",
     tags=[("HL-0018", M, "Console login to an admin IAM user without MFA from the anonymizing VPN (203.0.113.99)")])
-aws(ts(2, 0, 40), "jmiller-admin", "CreateAccessKey", ATTACKER_IP, mfa="No", targetUser="backup-admin",
+aws(ts(2, 0, 40), "jmiller-admin", "CreateAccessKey", ATTACKER_IP, mfa="No", source="iam.amazonaws.com", targetUser="backup-admin",
     tags=[("HL-0018", M, "Long-lived access key created for backup-admin from the attacker session")])
 aws(ts(2, 0, 44), "jmiller-admin", "StopLogging", ATTACKER_IP, mfa="No", trailName="org-trail",
     tags=[("HL-0018", M, "CloudTrail StopLogging on org-trail: defense impairment")])
@@ -586,7 +586,7 @@ aws(ts(2, 0, 44), "jmiller-admin", "StopLogging", ATTACKER_IP, mfa="No", trailNa
 aws(ts(0, 15, 2), "admin_tlee", "StopLogging", OFFICE_IP, trailName="org-trail",
     tags=[("HL-0018", B, "Planned trail maintenance (CHG-2230): StopLogging on org-trail, restarted 40 minutes later")])
 aws(ts(0, 15, 42), "admin_tlee", "StartLogging", OFFICE_IP, trailName="org-trail")
-aws(ts(2, 10, 5), "svc-terraform", "CreateAccessKey", CI_IP, targetUser="backup-admin",
+aws(ts(2, 10, 5), "svc-terraform", "CreateAccessKey", CI_IP, source="iam.amazonaws.com", targetUser="backup-admin",
     tags=[("HL-0018", B, "Terraform pipeline rotates the backup-admin key (CHG-2240) from the CI runner egress")])
 aws(ts(0, 8, 15), "admin_rgomez", "ConsoleLogin", OFFICE_IP, mfa="Yes", source="signin.amazonaws.com")
 
@@ -664,7 +664,7 @@ proc(ts(3, 2, 40, 0), JMP, MSTSC, f"mstsc.exe /v:{OT_HMI['OT-HMI-01']} /f", f"{R
      tags=[("HL-0022", M, "RDP from the jump host into the OT HMI at 02:40 UTC, outside the maintenance window, no change record")])
 proc(ts(1, 10, 5, 0), JMP, SCREENCONNECT, "ScreenConnect.WindowsClient.exe", r"C:\Windows\System32\services.exe",
      user=f"{DOMAIN}\\svc_vendor", ofn="ScreenConnect.WindowsClient.exe", desc="ScreenConnect Client",
-     tags=[("HL-0022", B, "Scheduled vendor maintenance session via ScreenConnect (change CHG-2261, window Monday 10:00 to 12:00)")])
+     tags=[("HL-0022", B, "Scheduled vendor maintenance session via ScreenConnect (change CHG-2261, window Tuesday 10:00 to 12:00)")])
 proc(ts(1, 10, 20, 0), JMP, MSTSC, f"mstsc.exe /v:{OT_HMI['OT-HMI-01']}", r"C:\Windows\explorer.exe",
      user=f"{DOMAIN}\\admin_tlee", ofn="mstsc.exe", desc="Remote Desktop Connection",
      tags=[("HL-0022", B, "Approved RDP to the OT HMI by the controls engineer inside the maintenance window (CHG-2263)")])
