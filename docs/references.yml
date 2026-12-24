@@ -11,13 +11,13 @@
 # Freshness policy: non-evergreen sources older than MAX_AGE_YEARS (4) are flagged by CI
 # and by the weekly maintenance workflow, which opens a review issue.
 
-- id: wang-2022
+- id: nour-2023
   type: academic
-  authors: Wang, Z.
-  title: A systematic literature review on cyber threat hunting
-  venue: arXiv preprint arXiv:2212.05310
-  published: 2022-12
-  url: https://arxiv.org/abs/2212.05310
+  authors: Nour, B., Pourzandi, M., & Debbabi, M.
+  title: A survey on threat hunting in enterprise networks
+  venue: IEEE Communications Surveys & Tutorials, 25(4), 2299–2324, doi:10.1109/COMST.2023.3299519
+  published: 2023-08
+  url: https://www.ericsson.com/en/reports-and-papers/research-papers/threat-hunting-enterprise-networks
   used_by: [general]
 
 - id: mahboubi-2024

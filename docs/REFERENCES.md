@@ -14,8 +14,8 @@ Citations use APA 7 style. Sources are kept to roughly the last 4 years: CI and 
   `[mahboubi-2024]` · used by: kit-wide
 - <a id="milani-2024"></a>Milani, A. M. P., Starr, A., Hill, S., Curtis, C., Anderson, N., Moreno-Lumbreras, D., & Storey, M.-A. (2024). *Fuzzy to clear: Elucidating the threat hunter cognitive process and cognitive support needs*. arXiv preprint arXiv:2408.04348. <https://arxiv.org/abs/2408.04348>  
   `[milani-2024]` · used by: kit-wide
-- <a id="wang-2022"></a>Wang, Z. (2022). *A systematic literature review on cyber threat hunting*. arXiv preprint arXiv:2212.05310. <https://arxiv.org/abs/2212.05310>  
-  `[wang-2022]` · used by: kit-wide
+- <a id="nour-2023"></a>Nour, B., Pourzandi, M., & Debbabi, M. (2023). *A survey on threat hunting in enterprise networks*. IEEE Communications Surveys & Tutorials, 25(4), 2299–2324, doi:10.1109/COMST.2023.3299519. <https://www.ericsson.com/en/reports-and-papers/research-papers/threat-hunting-enterprise-networks>  
+  `[nour-2023]` · used by: kit-wide
 
 ## Standards and frameworks
 

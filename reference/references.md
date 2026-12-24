@@ -2,7 +2,7 @@
 
 - Bianco, D. J. (2013, March 1). *The pyramid of pain*. Enterprise Detection & Response. https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html
 - Bianco, D. (2023, April 18). *Introducing the PEAK threat hunting framework*. Splunk. https://www.splunk.com/en_us/blog/security/peak-threat-hunting-framework.html
-- CTI-CMM Working Group. (2024). *Cyber threat intelligence capability maturity model* (Version 1). https://cti-cmm.org
+- CTI-CMM Working Group. (2026). *Cyber threat intelligence capability maturity model* (Version 1.3). https://cti-cmm.org
 - Dragos. (2018). *Collection management frameworks: Beyond asset inventories for preparing for and responding to cyber threats* [White paper]. Dragos, Inc.
 - Heuer, R. J., Jr. (1999). *Psychology of intelligence analysis*. Center for the Study of Intelligence, Central Intelligence Agency. https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2
 - MITRE. (2026). *MITRE ATT&CK* (Version 20.0) [Knowledge base]. The MITRE Corporation. https://attack.mitre.org/resources/versions/
