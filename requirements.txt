@@ -513,9 +513,9 @@ pysigma==2.4.0 \
     #   pysigma-backend-splunk
     #   pysigma-backend-sqlite
     #   sigma-cli
-pysigma-backend-splunk==3.2.0 \
-    --hash=sha256:821f5d9f0679cc71a4cfbfcd3574256e21a567510c88c7c645e0fe74f6f34b8e \
-    --hash=sha256:e5e3f648d38a6f3d680b9e26a1ed0b830bdaad66716f32e497cad99994f2756c
+pysigma-backend-splunk==3.3.0 \
+    --hash=sha256:0ab67c6aec1020f67788edfc01d2de1df82f3eb910757f4a5dc783107dbfa938 \
+    --hash=sha256:f8a905e4e8bd0a21ed3ed1034557fe4ff5156f75276e602ad21c486d348a0a64
     # via -r requirements.in
 pysigma-backend-sqlite==2.3.0 \
     --hash=sha256:5bb080f023480fd7fd544649031bb7e8b89380d02ffc6f090b3f16605592b21c \
