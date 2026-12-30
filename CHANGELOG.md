@@ -4,6 +4,11 @@ All notable changes to the CTI Hunt Loop Kit. Dates are UTC.
 
 ## Unreleased
 
+### Corrections
+- Lab data: both `CreateAccessKey` events now carry event source `iam.amazonaws.com`, as real CloudTrail records do.
+- Lab data: the HL-0022 vendor maintenance window (CHG-2261) is on a Tuesday, matching its October 6 timestamp.
+- README counts all 22 playbooks, and Exercise 1 and the lab generator refer to the full HL-0001 to HL-0022 range.
+
 ### Kit content
 - Folded the *PIR to Proof* kit (previously a nested `cti-hunt-loop-kit/` copy) into the main layout, so there is one kit to maintain and check:
   - `workshop/pir-to-proof/`: half-day, spreadsheet-only lab (Halvard Aerostructures scenario, six exercises, deterministic lab data generator, fictional intel report).

@@ -3,6 +3,6 @@ TimeGenerated,EventSource,EventName,AWSRegion,SourceIpAddress,UserIdentityUserNa
 2026-10-05T15:02:41.000Z,cloudtrail.amazonaws.com,StopLogging,us-east-1,198.51.100.10,admin_tlee,IAMUser,N/A,,C-00002
 2026-10-05T15:42:13.000Z,cloudtrail.amazonaws.com,StartLogging,us-east-1,198.51.100.10,admin_tlee,IAMUser,N/A,,C-00003
 2026-10-06T23:58:22.000Z,signin.amazonaws.com,ConsoleLogin,us-east-1,203.0.113.99,jmiller-admin,IAMUser,No,,C-00004
-2026-10-07T00:40:42.000Z,cloudtrail.amazonaws.com,CreateAccessKey,us-east-1,203.0.113.99,jmiller-admin,IAMUser,No,,C-00005
+2026-10-07T00:40:42.000Z,iam.amazonaws.com,CreateAccessKey,us-east-1,203.0.113.99,jmiller-admin,IAMUser,No,,C-00005
 2026-10-07T00:44:40.000Z,cloudtrail.amazonaws.com,StopLogging,us-east-1,203.0.113.99,jmiller-admin,IAMUser,No,,C-00006
-2026-10-07T10:05:49.000Z,cloudtrail.amazonaws.com,CreateAccessKey,us-east-1,198.51.100.44,svc-terraform,IAMUser,N/A,,C-00007
+2026-10-07T10:05:49.000Z,iam.amazonaws.com,CreateAccessKey,us-east-1,198.51.100.44,svc-terraform,IAMUser,N/A,,C-00007

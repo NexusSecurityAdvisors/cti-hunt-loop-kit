@@ -83,7 +83,7 @@ cti-hunt-loop-kit/
 └── CHANGELOG.md        # Release notes
 ```
 
-> **Status:** v1.6. Twenty-one ATT&CK-mapped playbooks covering Windows, Linux, DNS, Microsoft Entra ID, AWS, Azure, Microsoft 365, AI agent hosts and the OT jump host (MCP, agent tool use, credential exposure), each with Sigma, KQL and SPL. Also includes a synthetic lab dataset, a full workshop, a metrics tracker and an ATT&CK Navigator coverage layer. See the roadmap below.
+> **Status:** v1.6. Twenty-two ATT&CK-mapped playbooks covering Windows, Linux, DNS, Microsoft Entra ID, AWS, Azure, Microsoft 365, AI agent hosts and the OT jump host (MCP, agent tool use, credential exposure), each with Sigma, KQL and SPL. Also includes a synthetic lab dataset, a full workshop, a metrics tracker and an ATT&CK Navigator coverage layer. See the roadmap below.
 
 ## Playbooks
 

@@ -32,7 +32,7 @@ Run these with the [lab guide](README.md). The time range for every query is the
 *Template: [`templates/pir-worksheet.md`](../templates/pir-worksheet.md) · 20 min*
 
 1. Read the brief and write **two or three PIRs** that matter to Northwind Labs. Northwind is an engineering firm with a finance department and a single file server holding finance data.
-2. For each PIR, list the ATT&CK techniques from the brief and the playbook (`HL-0001` … `HL-0010`) that tests it.
+2. For each PIR, list the ATT&CK techniques from the brief and the playbook (`HL-0001` … `HL-0022`) that tests it.
 3. Rank the techniques. With only 90 minutes of hunting time, where do you start, and why?
 
 > **Discussion:** IOCs (the IPs) versus behaviors (the TTPs). Which survives the infrastructure rotation the brief warns about?
